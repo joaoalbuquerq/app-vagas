@@ -1,0 +1,124 @@
+@if (item(); as a) {
+  <article>
+    <div class="painel-topo">
+      <a class="fechar" routerLink="/">Fechar</a>
+      <a class="fechar" [routerLink]="['/vaga', a.vaga.id, 'editar']">Editar vaga</a>
+    </div>
+
+    <h2 #titulo tabindex="-1">{{ a.vaga.empresa }}</h2>
+    <p class="cargo">{{ a.vaga.cargo }}</p>
+    <p class="estado" [class.cobrar]="a.cobrar" [class.positivo]="a.situacao === 'proposta'">
+      <strong>{{ nomeSituacao(a.situacao) }}.</strong> {{ estado() }}
+    </p>
+
+    <div class="colunas">
+      <div>
+        <section>
+          <h3>Informações</h3>
+          <dl>
+            @for (i of informacoes(); track i.nome) {
+              <div [class.inteiro]="i.nome === 'E-mail'">
+                <dt>{{ i.nome }}</dt>
+                <dd>{{ i.valor }}</dd>
+              </div>
+            }
+            @if (a.vaga.link) {
+              <div class="inteiro">
+                <dt>Anúncio</dt>
+                <dd>
+                  <a [href]="a.vaga.link" target="_blank" rel="noopener">{{ a.vaga.link }}</a>
+                </dd>
+              </div>
+            }
+            @if (a.vaga.anotacoes) {
+              <div class="inteiro">
+                <dt>Anotações</dt>
+                <dd class="anotacoes">{{ a.vaga.anotacoes }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+        @if (a.esperando) {
+          <section>
+            <h3>Cobrar retorno</h3>
+            @if (!whatsapp() && !email()) {
+              <p>
+                <a [routerLink]="['/vaga', a.vaga.id, 'editar']"
+                  >Adicione o contato de quem entrevistou você</a
+                >
+                para abrir a mensagem no WhatsApp ou no e-mail.
+              </p>
+            }
+            <label class="campo">
+              <span>Mensagem</span>
+              <textarea
+                #campo
+                id="mensagem"
+                rows="10"
+                [value]="mensagem()"
+                (input)="mensagem.set(valor($event)); copia.set('')"
+              ></textarea>
+            </label>
+            <div class="acoes">
+              @if (whatsapp()) {
+                <a class="botao claro" [href]="whatsapp()" target="_blank" rel="noopener"
+                  >Abrir no WhatsApp</a
+                >
+              }
+              @if (email()) {
+                <a class="botao claro" [href]="email()">Abrir no e-mail</a>
+              }
+              <button type="button" class="botao claro" (click)="copiar(campo)">
+                {{ copia() === 'copiada' ? 'Mensagem copiada' : 'Copiar mensagem' }}
+              </button>
+            </div>
+            @if (copia() === 'falhou') {
+              <p role="alert">
+                O navegador bloqueou a cópia. O texto está selecionado: use Ctrl+C.
+              </p>
+            }
+            <button type="button" class="botao largo" (click)="cobrei(a.vaga)">
+              Registrar cobrança de hoje
+            </button>
+          </section>
+        }
+      </div>
+      <div>
+        @if (!a.encerrada && a.situacao !== 'proposta') {
+          <section>
+            <h3>A empresa respondeu?</h3>
+            <div class="respostas">
+              <button type="button" class="sim" (click)="proximaEtapa(a.vaga)">
+                Passei para a próxima etapa
+              </button>
+              <button type="button" class="sim" (click)="proposta(a.vaga)">
+                Recebi uma proposta
+              </button>
+              <button type="button" class="nao" (click)="naoAprovado(a.vaga)">
+                Não fui aprovado
+              </button>
+              <button type="button" (click)="semDefinicao(a.vaga)">Ainda sem definição</button>
+            </div>
+          </section>
+        }
+        <section>
+          <h3>Histórico</h3>
+          <ol class="historico">
+            @for (h of historico(); track $index) {
+              <li [class.futuro]="h.futuro">
+                <time [attr.datetime]="h.data">{{ h.quando }}</time>
+                <span>{{ h.texto }}</span>
+              </li>
+            }
+          </ol>
+        </section>
+        <button type="button" class="texto excluir" (click)="excluir(a.vaga)">Excluir vaga</button>
+      </div>
+    </div>
+  </article>
+} @else {
+  <article>
+    <h2>Esta vaga não existe mais</h2>
+    <p><a routerLink="/">Voltar para a lista</a></p>
+  </article>
+}

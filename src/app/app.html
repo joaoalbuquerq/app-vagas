@@ -1,0 +1,149 @@
+<header class="capa">
+  <a class="marca" routerLink="/">Minhas vagas</a>
+  <a class="ajustes" routerLink="/ajustes">Backup e ajustes</a>
+</header>
+
+<main>
+  @if (dados.falhaAoSalvar()) {
+    <p class="alerta" role="alert">
+      O navegador não deixou salvar. As mudanças somem quando você fechar esta página. Libere o
+      armazenamento do site ou <a routerLink="/ajustes">copie um backup</a>.
+    </p>
+  }
+
+  <div class="chamada">
+    <h1>{{ titulo() }}</h1>
+    @if (dados.acompanhadas().length) {
+      <a class="botao" routerLink="/nova">Adicionar vaga</a>
+    }
+  </div>
+
+  @if (dados.acompanhadas().length) {
+    <div class="filtros" role="search">
+      <input
+        id="busca"
+        type="search"
+        aria-label="Buscar empresa, cargo ou contato"
+        placeholder="Buscar vaga"
+        [value]="filtro().busca"
+        (input)="filtrarPor({ busca: valor($event) })"
+      />
+      <select
+        id="filtro-situacao"
+        aria-label="Situação"
+        [value]="filtro().situacao"
+        (change)="filtrarPor({ situacao: $any(valor($event)) })"
+      >
+        <option value="">Todas as situações</option>
+        @for (s of situacoes; track s.id) {
+          <option [value]="s.id">{{ s.nome }} ({{ totais()[s.id] ?? 0 }})</option>
+        }
+      </select>
+      <label class="so-cobrar">
+        <input
+          id="so-cobrar"
+          type="checkbox"
+          [checked]="filtro().soCobrar"
+          (change)="filtrarPor({ soCobrar: !filtro().soCobrar })"
+        />
+        Só para cobrar ({{ dados.paraCobrar().length }})
+      </label>
+    </div>
+
+    <p class="oculto" role="status">
+      {{ lista().length === 1 ? '1 vaga' : lista().length + ' vagas' }} na lista
+    </p>
+    @if (lista().length) {
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            @for (c of colunas; track c.id) {
+              <th role="columnheader" scope="col" [attr.aria-sort]="sentido(c.id)">
+                <button type="button" (click)="ordenarPor(c.id)">{{ c.nome }}</button>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          @for (a of lista(); track a.vaga.id) {
+            <tr role="row" [class.encerrada]="a.encerrada">
+              <td role="cell" class="empresa">
+                <a [routerLink]="['/vaga', a.vaga.id]" aria-haspopup="dialog">{{
+                  a.vaga.empresa
+                }}</a>
+              </td>
+              <td role="cell" class="cargo">{{ a.vaga.cargo }}</td>
+              <td role="cell" class="silencio" [class.cobrar]="a.cobrar">
+                @if (a.esperando) {
+                  {{ a.silencio ? dias(a.silencio) : 'menos de 1 dia' }}
+                }
+              </td>
+              <td role="cell" class="situacao" [attr.data-situacao]="a.situacao">
+                {{ nomeSituacao(a.situacao) }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <div class="vazio">
+        <h2>Nenhuma vaga com esses filtros</h2>
+        <button type="button" class="botao claro" (click)="limparFiltros()">Limpar filtros</button>
+      </div>
+    }
+    @if (dados.exemplo()) {
+      <p class="exemplo">
+        Estas vagas são fictícias, para você ver como funciona.
+        <button type="button" class="texto" (click)="apagarExemplos()">Apagar exemplos</button>
+      </p>
+    }
+  } @else {
+    <div class="vazio">
+      <h2>Comece pela última vaga em que você se candidatou</h2>
+      <p>
+        Informe a empresa, o cargo e a data. O app conta os dias sem resposta e avisa quando for
+        hora de cobrar um retorno.
+      </p>
+      <div class="acoes">
+        <a class="botao" routerLink="/nova">Adicionar vaga</a>
+        <button type="button" class="botao claro" (click)="carregarExemplos()">
+          Ver com exemplos
+        </button>
+      </div>
+    </div>
+  }
+</main>
+
+<!-- Só fecha se o clique começou no fundo, para não perder uma seleção de texto. -->
+<dialog
+  #painel
+  class="painel"
+  aria-label="Vaga"
+  (cancel)="fecharPainel($event)"
+  (close)="fecharPainel($event)"
+  (pointerdown)="marcarInicio($event)"
+  (click)="clicouNoFundo($event)"
+>
+  <div class="conteudo">
+    <router-outlet (activate)="abrirPainel(painel)" />
+  </div>
+  @if (painelAberto()) {
+    <ng-container [ngTemplateOutlet]="avisos" />
+  }
+</dialog>
+@if (!painelAberto()) {
+  <ng-container [ngTemplateOutlet]="avisos" />
+}
+
+<ng-template #avisos>
+  <div class="aviso" role="status">
+    @if (dados.aviso(); as aviso) {
+      <div>
+        <span>{{ aviso.texto }}</span>
+        @if (aviso.acao; as acao) {
+          <button type="button" (click)="acao.fazer()">{{ acao.nome }}</button>
+        }
+      </div>
+    }
+  </div>
+</ng-template>

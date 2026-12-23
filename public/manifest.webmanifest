@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Minhas vagas",
+  "short_name": "Vagas",
+  "description": "Acompanhe suas candidaturas, entrevistas e retornos.",
+  "lang": "pt-BR",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "background_color": "#23408e",
+  "theme_color": "#23408e",
+  "icons": [
+    { "src": "icons/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "icons/icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [{ "name": "Adicionar vaga", "url": "./#/nova" }]
+}

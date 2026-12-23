@@ -1,0 +1,64 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { provideServiceWorker } from '@angular/service-worker';
+import { App } from './app';
+import { routes } from './app.routes';
+import { Armazenamento } from './dados/armazenamento';
+import { vagasDeExemplo } from './dados/exemplos';
+
+describe('App', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes, withComponentInputBinding()),
+        provideServiceWorker('x.js', { enabled: false }),
+      ],
+    });
+  });
+
+  it('convida a adicionar a primeira vaga quando está vazio', async () => {
+    const f = TestBed.createComponent(App);
+    await f.whenStable();
+    expect(f.nativeElement.querySelector('.vazio a').textContent).toContain('Adicionar vaga');
+  });
+
+  it('mostra só quem precisa ser cobrado ao usar o filtro', async () => {
+    const dados = TestBed.inject(Armazenamento);
+    dados.usarExemplos(vagasDeExemplo(dados.hoje()));
+    const f = TestBed.createComponent(App);
+    await f.whenStable();
+    f.nativeElement.querySelector('#so-cobrar').click();
+    await f.whenStable();
+    expect(f.nativeElement.querySelectorAll('tbody tr').length).toBe(3);
+  });
+
+  it('não salva sem empresa e cargo', async () => {
+    const h = await RouterTestingHarness.create('/nova');
+    h.routeNativeElement!.querySelector<HTMLButtonElement>('button[type=submit]')!.click();
+    await h.fixture.whenStable();
+    expect(h.routeNativeElement!.textContent).toContain('Informe a empresa.');
+    expect(TestBed.inject(Armazenamento).acompanhadas().length).toBe(0);
+  });
+
+  it('mantém as vagas ao reabrir e permite desfazer a exclusão', () => {
+    const dados = TestBed.inject(Armazenamento);
+    dados.usarExemplos(vagasDeExemplo(dados.hoje()));
+    dados.excluir(dados.acompanhadas()[0].vaga);
+    expect(JSON.parse(localStorage.getItem('vagas:v1')!).vagas.length).toBe(7);
+    dados.aviso()!.acao!.fazer();
+    expect(dados.acompanhadas().length).toBe(8);
+  });
+
+  it('restaura o próprio backup e recusa outros arquivos', () => {
+    const dados = TestBed.inject(Armazenamento);
+    dados.usarExemplos(vagasDeExemplo(dados.hoje()));
+    const backup = dados.exportar();
+    dados.apagarExemplos();
+    expect(dados.importar('{"a":1}')).toBe(false);
+    expect(dados.importar('oi')).toBe(false);
+    expect(dados.importar(backup)).toBe(true);
+    expect(JSON.parse(dados.exportar())).toEqual(JSON.parse(backup));
+  });
+});

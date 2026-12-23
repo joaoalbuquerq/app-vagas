@@ -1,0 +1,217 @@
+@font-face {
+  font-family: 'Archivo';
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Cores da carteira de trabalho: capa azul, letras douradas, folha esverdeada e carimbo. */
+:root {
+  color-scheme: light dark;
+  --azul: light-dark(#23408e, #4f6fca);
+  --capa: light-dark(#23408e, #1a2f6b);
+  --ouro: #f4bd35;
+  --papel: light-dark(#ffffff, #121a30);
+  --folha: light-dark(#e6efe8, #1b2742);
+  --tinta: light-dark(#14203f, #e9eefb);
+  --tinta-suave: light-dark(#55607c, #a5b0cc);
+  --linha: light-dark(#d5dedb, #2b3859);
+  --linha-forte: light-dark(#7e8aa3, #6d7b9e);
+  --carimbo: #c4213f;
+  --carimbo-texto: light-dark(#b01b37, #ff8a9c);
+  --verde: light-dark(#14704d, #5cc99a);
+  --verde-fundo: #14704d;
+  --margem-painel: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font:
+    400 1rem/1.5 'Archivo',
+    system-ui,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h2:focus {
+  outline: none;
+}
+h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: var(--capa);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao:hover {
+  background: color-mix(in srgb, var(--capa), #000 18%);
+}
+.botao.ouro {
+  background: var(--ouro);
+  color: #14203f;
+}
+.botao.ouro:hover {
+  background: #ffd05c;
+}
+.botao.claro {
+  background: none;
+  border-color: var(--linha-forte);
+  color: var(--tinta);
+}
+.botao.claro:hover {
+  background: var(--folha);
+}
+.texto,
+.fechar {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.fechar {
+  display: inline-flex;
+  align-items: center;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.campo {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  margin-bottom: 0.875rem;
+  min-width: 0;
+}
+.campo label,
+.campo > span {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.campo small {
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+.campo small:empty {
+  display: none;
+}
+small.erro,
+.campo small.erro,
+p.erro {
+  color: var(--carimbo-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--linha-forte);
+  border-radius: 4px;
+  background: var(--papel);
+  color: inherit;
+  font: inherit;
+}
+textarea {
+  resize: vertical;
+}
+::placeholder {
+  color: var(--tinta-suave);
+  opacity: 1;
+}
+[aria-invalid='true'] {
+  border: 2px solid var(--carimbo-texto);
+}
+
+/* Partes comuns às telas que abrem no painel. */
+.painel-topo {
+  display: flex;
+  justify-content: space-between;
+  margin: -0.75rem 0 0.5rem;
+}
+article section {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+article section .campo {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}

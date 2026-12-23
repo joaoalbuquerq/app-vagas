@@ -1,0 +1,204 @@
+<form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+  <div class="painel-topo">
+    <button type="button" class="fechar" (click)="cancelar()">Cancelar</button>
+  </div>
+  <h2 tabindex="-1">{{ id() ? 'Editar vaga' : 'Adicionar vaga' }}</h2>
+
+  <div class="campo">
+    <label for="empresa">Empresa</label>
+    <input
+      id="empresa"
+      formControlName="empresa"
+      autocomplete="off"
+      [attr.aria-invalid]="erro('empresa')"
+      aria-describedby="empresa-erro"
+    />
+    <small id="empresa-erro" class="erro">{{ erro('empresa') ? 'Informe a empresa.' : '' }}</small>
+  </div>
+  <div class="campo">
+    <label for="cargo">Cargo</label>
+    <input
+      id="cargo"
+      formControlName="cargo"
+      autocomplete="off"
+      [attr.aria-invalid]="erro('cargo')"
+      aria-describedby="cargo-erro"
+    />
+    <small id="cargo-erro" class="erro">{{ erro('cargo') ? 'Informe o cargo.' : '' }}</small>
+  </div>
+  <div class="campo">
+    <label for="dataCandidatura">Data da candidatura</label>
+    <input
+      id="dataCandidatura"
+      type="date"
+      formControlName="dataCandidatura"
+      [max]="dados.hoje()"
+      [attr.aria-invalid]="erro('dataCandidatura')"
+      aria-describedby="data-erro"
+    />
+    <small id="data-erro" class="erro">{{
+      erro('dataCandidatura') ? 'Informe a data.' : ''
+    }}</small>
+  </div>
+  <div class="campo">
+    <label for="situacao">Situação atual</label>
+    <select id="situacao" formControlName="situacao">
+      @for (s of situacoes; track s.id) {
+        <option [value]="s.id">{{ s.nome }}</option>
+      }
+    </select>
+  </div>
+
+  <fieldset>
+    <legend>Entrevistas</legend>
+    <div formArrayName="entrevistas">
+      @for (e of entrevistas.controls; track e.controls.id.value; let i = $index) {
+        <div class="entrevista" [formGroupName]="i">
+          <div class="dupla">
+            <div class="campo">
+              <label [for]="'data-' + i">Data</label>
+              <input
+                [id]="'data-' + i"
+                type="date"
+                formControlName="data"
+                (change)="aoMudarData()"
+                [attr.aria-invalid]="e.controls.data.invalid && tentouSalvar()"
+                [attr.aria-describedby]="'data-erro-' + i"
+              />
+              <small [id]="'data-erro-' + i" class="erro">{{
+                e.controls.data.invalid && tentouSalvar() ? 'Informe a data ou remova.' : ''
+              }}</small>
+            </div>
+            <div class="campo">
+              <label [for]="'hora-' + i">Horário</label>
+              <input
+                [id]="'hora-' + i"
+                type="time"
+                formControlName="hora"
+                (change)="aoMudarData()"
+              />
+            </div>
+          </div>
+          <div class="campo">
+            <label [for]="'etapa-' + i">Etapa</label>
+            <input
+              [id]="'etapa-' + i"
+              formControlName="etapa"
+              list="etapas"
+              placeholder="Ex.: Entrevista técnica"
+            />
+          </div>
+          <button type="button" class="texto" (click)="removerEntrevista(i)">
+            Remover entrevista
+          </button>
+        </div>
+      }
+    </div>
+    <datalist id="etapas">
+      <option value="Conversa com RH"></option>
+      <option value="Entrevista técnica"></option>
+      <option value="Conversa com a gestão"></option>
+      <option value="Entrevista final"></option>
+    </datalist>
+    <div class="falta-entrevista">
+      @if (faltaEntrevista() && tentouSalvar()) {
+        <small class="erro" role="alert"
+          >A situação é “Entrevista marcada”. Adicione a data da entrevista.</small
+        >
+      }
+      <button type="button" class="botao claro" (click)="adicionarEntrevista()">
+        Adicionar entrevista
+      </button>
+    </div>
+    <div class="campo">
+      <label for="retornoPrevisto">Retorno prometido até</label>
+      <input
+        id="retornoPrevisto"
+        type="date"
+        formControlName="retornoPrevisto"
+        aria-describedby="retorno-ajuda"
+      />
+      <small id="retorno-ajuda"
+        >Opcional. Sem essa data, o app avisa após {{ dados.prazo() }}
+        {{ dados.prazo() === 1 ? 'dia' : 'dias' }} sem resposta.</small
+      >
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Quem entrevista ou recruta</legend>
+    <div class="campo">
+      <label for="contatoNome">Nome do contato</label>
+      <input id="contatoNome" formControlName="contatoNome" autocomplete="off" />
+    </div>
+    <div class="campo">
+      <label for="contatoEmail">E-mail do contato</label>
+      <input
+        id="contatoEmail"
+        type="email"
+        formControlName="contatoEmail"
+        autocomplete="off"
+        [attr.aria-invalid]="erro('contatoEmail')"
+        aria-describedby="email-erro"
+      />
+      <small id="email-erro" class="erro">{{
+        erro('contatoEmail') ? 'Confira o e-mail: deve ser como nome@empresa.com.' : ''
+      }}</small>
+    </div>
+    <div class="campo">
+      <label for="contatoTelefone">WhatsApp do contato</label>
+      <input
+        id="contatoTelefone"
+        type="tel"
+        formControlName="contatoTelefone"
+        autocomplete="off"
+        placeholder="(81) 90000-0000"
+      />
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Detalhes da vaga</legend>
+    <div class="campo">
+      <label for="link">Link do anúncio</label>
+      <input id="link" inputmode="url" formControlName="link" autocomplete="off" />
+    </div>
+    <div class="dupla">
+      <div class="campo">
+        <label for="modelo">Modelo de trabalho</label>
+        <select id="modelo" formControlName="modelo">
+          <option value="">Não informado</option>
+          <option>Remoto</option>
+          <option>Híbrido</option>
+          <option>Presencial</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="local">Cidade</label>
+        <input id="local" formControlName="local" autocomplete="off" />
+      </div>
+    </div>
+    <div class="campo">
+      <label for="salario">Salário</label>
+      <input id="salario" formControlName="salario" autocomplete="off" />
+    </div>
+    <div class="campo">
+      <label for="anotacoes">Anotações</label>
+      <textarea id="anotacoes" rows="5" formControlName="anotacoes"></textarea>
+    </div>
+  </fieldset>
+
+  <div class="rodape">
+    <button type="submit" class="botao">{{ id() ? 'Salvar vaga' : 'Adicionar vaga' }}</button>
+  </div>
+</form>
+
+<dialog #descarte aria-labelledby="descarte-titulo">
+  <form method="dialog">
+    <h2 id="descarte-titulo">Descartar o que você digitou?</h2>
+    <div class="acoes">
+      <button class="botao" value="continuar">Continuar editando</button>
+      <button class="botao claro" value="descartar">Descartar</button>
+    </div>
+  </form>
+</dialog>
