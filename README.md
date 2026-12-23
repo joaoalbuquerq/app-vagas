@@ -22,9 +22,13 @@ npx http-server dist/app-vagas/browser -p 8080
 
 ## Publicar
 
-Envie o conteúdo de `dist/app-vagas/browser` para qualquer hospedagem estática com HTTPS (GitHub
-Pages, Netlify, Vercel, Cloudflare Pages). As rotas usam `#`, então não é preciso configurar
-redirecionamento. Depois de publicado, o navegador oferece "Instalar app".
+Cada push na `main` testa, compila e publica o app no GitHub Pages
+(`.github/workflows/publicar.yml`). Em Settings > Pages, a opção Source precisa estar em
+"GitHub Actions"; com "Deploy from a branch", o site mostra este README.
+
+Em outra hospedagem, envie o conteúdo de `dist/app-vagas/browser`. As rotas usam `#`, então não é
+preciso configurar redirecionamento. Se o app ficar em uma subpasta, compile com
+`npm run build -- --base-href /subpasta/`; sem isso, o modo offline não funciona.
 
 ## Como o app decide quando cobrar
 
