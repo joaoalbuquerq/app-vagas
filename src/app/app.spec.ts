@@ -34,6 +34,26 @@ describe('App', () => {
     expect(f.nativeElement.querySelectorAll('tbody tr').length).toBe(3);
   });
 
+  it('mostra na lista quando é a próxima entrevista', async () => {
+    const dados = TestBed.inject(Armazenamento);
+    dados.usarExemplos(vagasDeExemplo(dados.hoje()));
+    const f = TestBed.createComponent(App);
+    await f.whenStable();
+    const quando = [...f.nativeElement.querySelectorAll('.quando')].map((e) => e.textContent);
+    expect(quando.length).toBe(2);
+    expect(quando[0]).toContain('às 15:00');
+  });
+
+  it('leva o foco ao título ao abrir uma vaga', async () => {
+    const dados = TestBed.inject(Armazenamento);
+    dados.usarExemplos(vagasDeExemplo(dados.hoje()));
+    const h = await RouterTestingHarness.create('/vaga/ex-1');
+    document.body.append(h.fixture.nativeElement);
+    await h.navigateByUrl('/vaga/ex-2');
+    await h.fixture.whenStable();
+    expect(document.activeElement?.textContent).toBe('Rota Norte Logística');
+  });
+
   it('não salva sem empresa e cargo', async () => {
     const h = await RouterTestingHarness.create('/nova');
     h.routeNativeElement!.querySelector<HTMLButtonElement>('button[type=submit]')!.click();

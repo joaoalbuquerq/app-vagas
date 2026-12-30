@@ -1,13 +1,18 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Armazenamento } from '../dados/armazenamento';
 
 @Component({
   imports: [RouterLink],
+  styles: `
+    .curto {
+      width: 7rem;
+    }
+  `,
   template: `
-    <article>
+    <article class="estreita">
       <div class="painel-topo"><a class="fechar" routerLink="/">Fechar</a></div>
-      <h2>Backup e ajustes</h2>
+      <h2 #titulo tabindex="-1">Backup e ajustes</h2>
 
       <section>
         <h3>Quando cobrar</h3>
@@ -15,6 +20,7 @@ import { Armazenamento } from '../dados/armazenamento';
           <span>Dias sem resposta até o aviso</span>
           <input
             id="prazo"
+            class="curto"
             type="number"
             inputmode="numeric"
             min="1"
@@ -63,6 +69,11 @@ export class Ajustes {
   protected readonly dados = inject(Armazenamento);
   protected readonly copiado = signal(false);
   protected readonly erro = signal('');
+  private readonly titulo = viewChild.required<ElementRef<HTMLElement>>('titulo');
+
+  constructor() {
+    afterNextRender(() => this.titulo().nativeElement.focus());
+  }
 
   protected mudarPrazo(e: Event) {
     const campo = e.target as HTMLInputElement;

@@ -121,11 +121,13 @@ export class Detalhe {
     let anterior = '';
     effect(() => {
       const a = this.item();
-      if (!a || a.vaga.id === anterior) return;
+      // Na primeira execução o título ainda não existe; o efeito roda de novo quando ele aparece.
+      const titulo = this.titulo();
+      if (!a || !titulo || a.vaga.id === anterior) return;
       anterior = a.vaga.id;
       this.mensagem.set(mensagemDeCobranca(a, extensa));
       this.copia.set('');
-      this.titulo()?.nativeElement.focus();
+      titulo.nativeElement.focus();
     });
   }
 

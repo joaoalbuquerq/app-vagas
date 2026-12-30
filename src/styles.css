@@ -21,7 +21,9 @@
   --carimbo: #c4213f;
   --carimbo-texto: light-dark(#b01b37, #ff8a9c);
   --verde: light-dark(#14704d, #5cc99a);
-  --verde-fundo: #14704d;
+  /* Texto escuro sobre dourado e fundo do aviso: igual nos dois temas. */
+  --tinta-fixa: #14203f;
+  --raio: 4px;
   --margem-painel: 1.5rem;
 }
 
@@ -69,6 +71,10 @@ a {
   outline: 3px solid var(--azul);
   outline-offset: 2px;
 }
+::selection {
+  background: var(--ouro);
+  color: var(--tinta-fixa);
+}
 [hidden] {
   display: none !important;
 }
@@ -89,8 +95,8 @@ a {
   min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border: 2px solid transparent;
-  border-radius: 4px;
-  background: var(--capa);
+  border-radius: var(--raio);
+  background: var(--azul);
   color: #fff;
   font: inherit;
   font-weight: 650;
@@ -98,16 +104,15 @@ a {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
 }
 .botao:hover {
-  background: color-mix(in srgb, var(--capa), #000 18%);
+  background: color-mix(in srgb, var(--azul), #000 18%);
 }
-.botao.ouro {
-  background: var(--ouro);
-  color: #14203f;
-}
-.botao.ouro:hover {
-  background: #ffd05c;
+.botao:active {
+  background: color-mix(in srgb, var(--azul), #000 32%);
 }
 .botao.claro {
   background: none;
@@ -116,6 +121,9 @@ a {
 }
 .botao.claro:hover {
   background: var(--folha);
+}
+.botao.claro:active {
+  background: var(--linha);
 }
 .texto,
 .fechar {
@@ -174,13 +182,32 @@ textarea {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--linha-forte);
-  border-radius: 4px;
+  border-radius: var(--raio);
   background: var(--papel);
   color: inherit;
   font: inherit;
 }
+input,
+textarea {
+  caret-color: var(--azul);
+}
 textarea {
   resize: vertical;
+}
+[type='file'] {
+  padding: 0.3125rem;
+}
+::file-selector-button {
+  min-height: 2rem;
+  margin-right: 0.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--folha);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 ::placeholder {
   color: var(--tinta-suave);
@@ -212,6 +239,9 @@ article section .campo {
   }
 }
 
+dialog::backdrop {
+  background: rgb(12 20 45 / 0.6);
+}
 html:has(dialog[open]) {
   overflow: hidden;
 }

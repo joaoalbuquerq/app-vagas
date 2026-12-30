@@ -26,27 +26,29 @@
     />
     <small id="cargo-erro" class="erro">{{ erro('cargo') ? 'Informe o cargo.' : '' }}</small>
   </div>
-  <div class="campo">
-    <label for="dataCandidatura">Data da candidatura</label>
-    <input
-      id="dataCandidatura"
-      type="date"
-      formControlName="dataCandidatura"
-      [max]="dados.hoje()"
-      [attr.aria-invalid]="erro('dataCandidatura')"
-      aria-describedby="data-erro"
-    />
-    <small id="data-erro" class="erro">{{
-      erro('dataCandidatura') ? 'Informe a data.' : ''
-    }}</small>
-  </div>
-  <div class="campo">
-    <label for="situacao">Situação atual</label>
-    <select id="situacao" formControlName="situacao">
-      @for (s of situacoes; track s.id) {
-        <option [value]="s.id">{{ s.nome }}</option>
-      }
-    </select>
+  <div class="dupla larga">
+    <div class="campo">
+      <label for="dataCandidatura">Data da candidatura</label>
+      <input
+        id="dataCandidatura"
+        type="date"
+        formControlName="dataCandidatura"
+        [max]="dados.hoje()"
+        [attr.aria-invalid]="erro('dataCandidatura')"
+        aria-describedby="data-erro"
+      />
+      <small id="data-erro" class="erro">{{
+        erro('dataCandidatura') ? 'Informe a data.' : ''
+      }}</small>
+    </div>
+    <div class="campo">
+      <label for="situacao">Situação atual</label>
+      <select id="situacao" formControlName="situacao">
+        @for (s of situacoes; track s.id) {
+          <option [value]="s.id">{{ s.nome }}</option>
+        }
+      </select>
+    </div>
   </div>
 
   <fieldset>
@@ -131,29 +133,31 @@
       <label for="contatoNome">Nome do contato</label>
       <input id="contatoNome" formControlName="contatoNome" autocomplete="off" />
     </div>
-    <div class="campo">
-      <label for="contatoEmail">E-mail do contato</label>
-      <input
-        id="contatoEmail"
-        type="email"
-        formControlName="contatoEmail"
-        autocomplete="off"
-        [attr.aria-invalid]="erro('contatoEmail')"
-        aria-describedby="email-erro"
-      />
-      <small id="email-erro" class="erro">{{
-        erro('contatoEmail') ? 'Confira o e-mail: deve ser como nome@empresa.com.' : ''
-      }}</small>
-    </div>
-    <div class="campo">
-      <label for="contatoTelefone">WhatsApp do contato</label>
-      <input
-        id="contatoTelefone"
-        type="tel"
-        formControlName="contatoTelefone"
-        autocomplete="off"
-        placeholder="(81) 90000-0000"
-      />
+    <div class="dupla larga">
+      <div class="campo">
+        <label for="contatoEmail">E-mail do contato</label>
+        <input
+          id="contatoEmail"
+          type="email"
+          formControlName="contatoEmail"
+          autocomplete="off"
+          [attr.aria-invalid]="erro('contatoEmail')"
+          aria-describedby="email-erro"
+        />
+        <small id="email-erro" class="erro">{{
+          erro('contatoEmail') ? 'Confira o e-mail: deve ser como nome@empresa.com.' : ''
+        }}</small>
+      </div>
+      <div class="campo">
+        <label for="contatoTelefone">WhatsApp do contato</label>
+        <input
+          id="contatoTelefone"
+          type="tel"
+          formControlName="contatoTelefone"
+          autocomplete="off"
+          placeholder="(81) 90000-0000"
+        />
+      </div>
     </div>
   </fieldset>
 
