@@ -14,6 +14,14 @@ export const SITUACOES: { id: Situacao; nome: string }[] = [
 
 export const nomeSituacao = (s: Situacao) => SITUACOES.find((x) => x.id === s)!.nome;
 
+/** "Rota Norte Logística" vira "RN"; "Banco do Nordeste", "BN"; "Nubank", "NU". */
+export function iniciais(empresa: string) {
+  const palavras = empresa.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const fortes = palavras.filter((p) => !/^(d[aeo]s?|e)$/i.test(p));
+  const [a = '', b] = fortes.length ? fortes : palavras;
+  return (b ? [...a][0] + [...b][0] : [...a].slice(0, 2).join('')).toUpperCase();
+}
+
 export type Modelo = '' | 'Remoto' | 'Híbrido' | 'Presencial';
 
 export interface Entrevista {
@@ -130,7 +138,7 @@ export interface Filtro {
 
 export const SEM_FILTRO: Filtro = { busca: '', situacao: '', soCobrar: false };
 
-export type Coluna = 'empresa' | 'cargo' | 'silencio' | 'situacao';
+export type Coluna = 'empresa' | 'cargo' | 'silencio';
 /** `null` é a ordem padrão: o que fazer primeiro. */
 export type Ordem = { coluna: Coluna; desc: boolean } | null;
 
@@ -162,13 +170,11 @@ function grupo(a: VagaAcompanhada) {
 }
 
 const texto = (x: string, y: string) => x.localeCompare(y, 'pt-BR');
-const posicao = (s: Situacao) => SITUACOES.findIndex((x) => x.id === s);
 
 const COMPARAR: Record<Coluna, (a: VagaAcompanhada, b: VagaAcompanhada) => number> = {
   empresa: (a, b) => texto(a.vaga.empresa, b.vaga.empresa),
   cargo: (a, b) => texto(a.vaga.cargo, b.vaga.cargo),
   silencio: (a, b) => a.silencio - b.silencio,
-  situacao: (a, b) => posicao(a.situacao) - posicao(b.situacao),
 };
 
 function prioridade(a: VagaAcompanhada, b: VagaAcompanhada) {

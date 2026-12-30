@@ -1,30 +1,60 @@
 @font-face {
-  font-family: 'Archivo';
-  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-family: 'Rubik';
+  src: url('@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
   font-display: swap;
 }
 
-/* Cores da carteira de trabalho: capa azul, letras douradas, folha esverdeada e carimbo. */
+/* Álbum de figurinhas: barra azul-noite, um campo de cor por etapa e moldura branca. */
 :root {
   color-scheme: light dark;
-  --azul: light-dark(#23408e, #4f6fca);
-  --capa: light-dark(#23408e, #1a2f6b);
-  --ouro: #f4bd35;
-  --papel: light-dark(#ffffff, #121a30);
-  --folha: light-dark(#e6efe8, #1b2742);
-  --tinta: light-dark(#14203f, #e9eefb);
-  --tinta-suave: light-dark(#55607c, #a5b0cc);
-  --linha: light-dark(#d5dedb, #2b3859);
-  --linha-forte: light-dark(#7e8aa3, #6d7b9e);
-  --carimbo: #c4213f;
-  --carimbo-texto: light-dark(#b01b37, #ff8a9c);
-  --verde: light-dark(#14704d, #5cc99a);
-  /* Texto escuro sobre dourado e fundo do aviso: igual nos dois temas. */
-  --tinta-fixa: #14203f;
-  --raio: 4px;
+  --noite: #1b1464;
+  --amarelo: #ffc61a;
+  --capa: light-dark(#1b1464, #0c0833);
+  --capa-linha: #7c76c4;
+  --papel: light-dark(#ffffff, #17114d);
+  --folha: light-dark(#eceaf8, #292264);
+  --tinta: light-dark(#1b1464, #f1effc);
+  --tinta-suave: light-dark(#4f4a80, #bdb8e2);
+  --linha: light-dark(#dad7ee, #38307c);
+  --linha-forte: light-dark(#7d78a8, #7c76c4);
+  --acao: light-dark(#1b1464, #ffc61a);
+  --sobre-acao: light-dark(#ffffff, #1b1464);
+  --alerta: #b3240a;
+  --vermelho: light-dark(#b3240a, #ff9c85);
+  --verde: light-dark(#006b3c, #5fd39c);
+  --raio: 8px;
+  --margem: clamp(1rem, 2.25vw, 2rem);
   --margem-painel: 1.5rem;
+}
+
+/* A cor de cada etapa, usada na página do álbum e no topo do detalhe. */
+[data-situacao] {
+  --campo: light-dark(#cfcde6, #2f2a5e);
+  --sobre-campo: var(--tinta);
+  --foto: #6d6994;
+  --letra: #ffffff;
+}
+[data-situacao='aguardando'] {
+  --campo: light-dark(#ff5a36, #8a2812);
+  --sobre-campo: light-dark(#1b1464, #ffffff);
+  --foto: #c22f12;
+}
+[data-situacao='entrevista'] {
+  --campo: light-dark(#ffc61a, #6b4f00);
+  --sobre-campo: light-dark(#1b1464, #ffffff);
+  --foto: light-dark(#1b1464, #ffc61a);
+  --letra: light-dark(#ffc61a, #1b1464);
+}
+[data-situacao='candidatura'] {
+  --campo: light-dark(#2b63f0, #14378f);
+  --sobre-campo: #ffffff;
+  --foto: light-dark(#123a9e, #2b63f0);
+}
+[data-situacao='proposta'] {
+  --campo: light-dark(#00854b, #004d2b);
+  --sobre-campo: #ffffff;
+  --foto: light-dark(#005c33, #00854b);
 }
 
 *,
@@ -37,7 +67,7 @@ body {
   background: var(--papel);
   color: var(--tinta);
   font:
-    400 1rem/1.5 'Archivo',
+    400 1rem/1.5 'Rubik',
     system-ui,
     sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -51,7 +81,6 @@ p {
 h2 {
   font-size: 1.5rem;
   font-weight: 700;
-  font-stretch: 112%;
   line-height: 1.15;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -68,12 +97,12 @@ a {
   text-underline-offset: 0.2em;
 }
 :focus-visible {
-  outline: 3px solid var(--azul);
+  outline: 3px solid var(--acao);
   outline-offset: 2px;
 }
 ::selection {
-  background: var(--ouro);
-  color: var(--tinta-fixa);
+  background: var(--amarelo);
+  color: var(--noite);
 }
 [hidden] {
   display: none !important;
@@ -96,10 +125,10 @@ a {
   padding: 0.5rem 1.125rem;
   border: 2px solid transparent;
   border-radius: var(--raio);
-  background: var(--azul);
-  color: #fff;
+  background: var(--acao);
+  color: var(--sobre-acao);
   font: inherit;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -109,10 +138,10 @@ a {
     border-color 150ms ease-out;
 }
 .botao:hover {
-  background: color-mix(in srgb, var(--azul), #000 18%);
+  background: color-mix(in srgb, var(--acao), #000 18%);
 }
 .botao:active {
-  background: color-mix(in srgb, var(--azul), #000 32%);
+  background: color-mix(in srgb, var(--acao), #000 32%);
 }
 .botao.claro {
   background: none;
@@ -170,7 +199,7 @@ a {
 small.erro,
 .campo small.erro,
 p.erro {
-  color: var(--carimbo-texto);
+  color: var(--vermelho);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -184,12 +213,12 @@ textarea {
   border: 1px solid var(--linha-forte);
   border-radius: var(--raio);
   background: var(--papel);
-  color: inherit;
+  color: var(--tinta);
   font: inherit;
 }
 input,
 textarea {
-  caret-color: var(--azul);
+  caret-color: var(--acao);
 }
 textarea {
   resize: vertical;
@@ -214,7 +243,7 @@ textarea {
   opacity: 1;
 }
 [aria-invalid='true'] {
-  border: 2px solid var(--carimbo-texto);
+  border: 2px solid var(--vermelho);
 }
 
 /* Partes comuns às telas que abrem no painel. */

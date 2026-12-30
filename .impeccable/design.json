@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T20:12:12.000Z",
+  "title": "Design System: Minhas vagas",
+  "extensions": {
+    "colorMeta": {
+      "noite": {
+        "role": "primary",
+        "displayName": "Azul-noite",
+        "canonical": "#1b1464"
+      },
+      "coral": {
+        "role": "stage",
+        "displayName": "Aguardando retorno",
+        "canonical": "#ff5a36"
+      },
+      "amarelo": {
+        "role": "stage",
+        "displayName": "Entrevista marcada",
+        "canonical": "#ffc61a"
+      },
+      "azul": {
+        "role": "stage",
+        "displayName": "Candidatura enviada",
+        "canonical": "#2b63f0"
+      },
+      "verde": {
+        "role": "stage",
+        "displayName": "Proposta recebida",
+        "canonical": "#00854b"
+      },
+      "lilas": {
+        "role": "stage",
+        "displayName": "Encerradas",
+        "canonical": "#cfcde6"
+      }
+    },
+    "motion": [
+      {
+        "name": "colar",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Figurinha que mudou de etapa."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "celular",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Figurinha",
+      "kind": "card",
+      "refersTo": "figurinha",
+      "description": "Uma vaga na página da sua etapa.",
+      "html": "<div class=\"ds-fig\"><b>LP</b><strong>Lumina Pagamentos</strong><em>Cobrar: 19 dias</em></div>",
+      "css": ".ds-fig{width:232px;padding:9px;border-radius:10px;background:#fff;color:#1b1464;display:grid;gap:8px;font-family:Rubik,sans-serif}.ds-fig b{display:grid;place-items:center;height:124px;border-radius:5px;background:#c22f12;color:#fff;font-size:80px;font-weight:900}.ds-fig em{padding:6px 8px;border-radius:5px;background:#b3240a;color:#fff;font-style:normal;font-weight:600}"
+    },
+    {
+      "name": "Adicionar vaga",
+      "kind": "button",
+      "refersTo": "button-add",
+      "description": "Ação principal da barra.",
+      "html": "<button class=\"ds-add\">Adicionar vaga</button>",
+      "css": ".ds-add{min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:#ffc61a;color:#1b1464;font:600 16px Rubik,sans-serif}.ds-add:hover{background:#ffd75c}.ds-add:focus-visible{outline:3px solid #1b1464;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Álbum de figurinhas",
+    "overview": "Cada empresa é uma figurinha colada na página colorida da sua etapa.",
+    "keyCharacteristics": [
+      "Um campo inteiro de cor por etapa, sem bordas entre eles.",
+      "Moldura branca e iniciais enormes.",
+      "Uma barra azul-noite para tudo o que comanda a tela."
+    ],
+    "rules": [
+      {
+        "name": "The Cor é Etapa Rule",
+        "body": "Uma cor de etapa nunca é usada como enfeite. O vermelho de alerta significa só \"cobrar\" ou uma ação destrutiva.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "manter todas as figurinhas de uma página do mesmo tamanho.",
+      "conferir contraste nos dois temas ao mexer em `--campo`."
+    ],
+    "donts": [
+      "criar cartões cinza ou bordas entre as páginas do álbum.",
+      "usar uma segunda família de letra."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "040b12e2e687d4c814c88f2cb4d1face681699f800029e266b4cf7df263a2e2b"
+  }
+}

@@ -1,15 +1,22 @@
 @if (item(); as a) {
   <article>
-    <div class="painel-topo">
-      <a class="fechar" routerLink="/">Fechar</a>
-      <a class="fechar" [routerLink]="['/vaga', a.vaga.id, 'editar']">Editar vaga</a>
-    </div>
+    <header class="faixa" [attr.data-situacao]="a.situacao">
+      <div class="painel-topo">
+        <a class="fechar" routerLink="/">Fechar</a>
+        <a class="fechar" [routerLink]="['/vaga', a.vaga.id, 'editar']">Editar vaga</a>
+      </div>
 
-    <h2 #titulo tabindex="-1">{{ a.vaga.empresa }}</h2>
-    <p class="cargo">{{ a.vaga.cargo }}</p>
-    <p class="estado" [class.cobrar]="a.cobrar" [class.positivo]="a.situacao === 'proposta'">
-      <strong>{{ nomeSituacao(a.situacao) }}.</strong> {{ estado() }}
-    </p>
+      <div class="nome">
+        <span class="foto" aria-hidden="true">{{ iniciais(a.vaga.empresa) }}</span>
+        <div>
+          <h2 #titulo tabindex="-1">{{ a.vaga.empresa }}</h2>
+          <p class="cargo">{{ a.vaga.cargo }}</p>
+          <p class="estado" [class.cobrar]="a.cobrar">
+            <strong>{{ nomeSituacao(a.situacao) }}.</strong> {{ estado() }}
+          </p>
+        </div>
+      </div>
+    </header>
 
     <div class="colunas">
       @if (a.esperando) {

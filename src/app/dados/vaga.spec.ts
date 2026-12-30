@@ -4,6 +4,7 @@ import {
   Vaga,
   acompanhar,
   filtrar,
+  iniciais,
   mensagemDeCobranca,
   numeroWhatsApp,
   ordenar,
@@ -95,6 +96,14 @@ describe('lista', () => {
       expect(o.slice(0, espera.length).every((a) => a.esperando)).toBe(true);
       expect(espera).toEqual([...espera].sort((x, y) => (desc ? y - x : x - y)));
     }
+  });
+});
+
+describe('iniciais', () => {
+  it('usa duas palavras fortes ou as duas primeiras letras', () => {
+    expect(
+      ['Rota Norte Logística', 'Banco do Nordeste', 'Nubank', 'É', '99'].map(iniciais),
+    ).toEqual(['RN', 'BN', 'NU', 'É', '99']);
   });
 });
 

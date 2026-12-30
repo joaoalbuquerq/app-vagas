@@ -1,156 +1,196 @@
-.chamada {
+:host {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem 2rem;
+  flex: 1;
+  flex-direction: column;
 }
-.chamada .botao {
-  flex: none;
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 0.25rem var(--margem) 1.25rem;
+  background: var(--capa);
+  color: #fff;
+}
+.barra :focus-visible {
+  outline-color: var(--amarelo);
 }
 h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  font-stretch: 114%;
-  line-height: 1.1;
+  font-size: 1.625rem;
+  font-weight: 500;
+  line-height: 1.15;
   text-wrap: balance;
 }
 .filtros {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 16rem auto;
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
-  margin: 2rem 0 1.25rem;
+}
+.filtros > input,
+.filtros > select {
+  width: auto;
+  border-color: transparent;
+}
+.filtros > input {
+  flex: 1 1 13rem;
 }
 .so-cobrar {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding-left: 0.5rem;
+  padding: 0 0.875rem;
+  border: 2px solid var(--capa-linha);
+  border-radius: var(--raio);
   white-space: nowrap;
   cursor: pointer;
+}
+.so-cobrar:hover {
+  border-color: #fff;
+}
+.so-cobrar:has(:checked) {
+  border-color: var(--amarelo);
+  background: var(--amarelo);
+  color: var(--noite);
 }
 .so-cobrar input {
   width: 1.25rem;
   height: 1.25rem;
   min-height: 0;
   margin: 0;
-  accent-color: var(--azul);
+  accent-color: var(--noite);
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
+/* Cada etapa é um campo de cor. O tamanho acompanha a quantidade de vagas,
+   e a última linha sempre preenche a tela. */
+.album {
+  --figurinha: 14.5rem;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
 }
-th:nth-child(3) {
-  width: 11rem;
+.pagina {
+  flex: var(--n) 1 calc(var(--figurinha) * min(var(--n), 2) + 5rem);
+  min-width: 0;
+  padding: 1.375rem var(--margem) 2rem;
+  background: var(--campo);
+  color: var(--sobre-campo);
 }
-th:nth-child(4) {
-  width: 14rem;
+.pagina h2 {
+  margin-bottom: 1rem;
+  font-weight: 900;
 }
-th {
+.pagina h2 span {
+  font-weight: 500;
+}
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--figurinha), 100%), 1fr));
+  gap: 1.125rem;
+  margin: 0;
   padding: 0;
-  text-align: left;
+  list-style: none;
 }
-th button {
-  min-height: 2.75rem;
-  padding: 0 1rem 0 0;
-  border: 0;
-  background: none;
-  color: var(--tinta-suave);
-  font: inherit;
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-th button:hover,
-th[aria-sort] button {
-  color: var(--tinta);
-}
-th[aria-sort] button {
-  font-weight: 650;
-}
-th[aria-sort] button::after {
-  content: '';
-  display: inline-block;
-  margin-left: 0.375rem;
-  border: 4px solid transparent;
-  border-top-color: currentColor;
-  transform: translateY(2px);
-}
-th[aria-sort='ascending'] button::after {
-  transform: translateY(-2px) rotate(180deg);
-}
-tbody tr {
+.figurinha {
   position: relative;
-  border-top: 1px solid var(--linha);
-  transition: background-color 150ms ease-out;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 18rem;
+  min-height: 16.25rem;
+  padding: 0.5625rem;
+  border-radius: 10px;
+  background: var(--papel);
+  color: var(--tinta);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-tbody tr:hover {
-  background: var(--folha);
+.figurinha:hover {
+  transform: translateY(-4px);
 }
-td {
-  padding: 1.125rem 1rem 1.125rem 0;
+.foto {
+  display: grid;
+  place-items: center;
+  height: 7.75rem;
+  border-radius: 5px;
+  background: var(--foto);
+  color: var(--letra);
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.legenda {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+  min-width: 0;
+  padding: 0.5625rem 0.25rem 0.75rem;
   overflow-wrap: anywhere;
 }
-.empresa a {
-  font-weight: 650;
+.legenda a {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
   text-decoration: none;
 }
-/* O link da empresa vale para a linha toda. */
-.empresa a::after {
+/* O link da empresa vale para a figurinha toda. */
+.legenda a::after {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: 10px;
 }
-tr:hover .empresa a {
+.figurinha:hover a {
   text-decoration: underline;
 }
-.empresa a:focus-visible {
+.legenda a:focus-visible {
   outline: none;
 }
-.empresa a:focus-visible::after {
-  outline: 3px solid var(--azul);
-  outline-offset: -3px;
+.legenda a:focus-visible::after {
+  outline: 4px solid var(--sobre-campo);
+  outline-offset: 2px;
 }
 .cargo {
   color: var(--tinta-suave);
-}
-.silencio {
-  font-variant-numeric: tabular-nums;
-}
-.silencio.cobrar {
-  color: var(--carimbo-texto);
-  font-weight: 650;
-}
-.nome::before {
-  content: '';
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.75rem;
-  border-radius: 50%;
-  background: var(--azul);
-  vertical-align: 0.0625rem;
-}
-.quando {
-  display: block;
-  padding-left: 1.25rem;
-  color: var(--tinta-suave);
   font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.tarja {
+  padding: 0.375rem 0.5rem;
+  border-radius: 5px;
+  background: var(--folha);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
-[data-situacao='entrevista'] .nome::before {
-  background: var(--ouro);
+.tarja.cobrar {
+  background: var(--alerta);
+  color: #fff;
 }
-[data-situacao='proposta'] .nome::before {
-  background: var(--verde);
+.espaco {
+  display: grid;
+  place-items: center;
+  max-width: 18rem;
+  min-height: 7.5rem;
+  padding: 1rem;
+  border: 2px dashed currentColor;
+  border-radius: 10px;
+  text-align: center;
 }
-.encerrada td {
-  color: var(--tinta-suave);
+
+/* A figurinha que mudou de etapa é colada na página nova. */
+@media (prefers-reduced-motion: no-preference) {
+  .colada {
+    z-index: 1;
+    animation: colar 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }
-.encerrada .nome::before {
-  background: var(--linha-forte);
+@keyframes colar {
+  from {
+    transform: translateY(-1.5rem) scale(1.14) rotate(-5deg);
+    box-shadow: 0 1.5rem 2rem rgb(18 13 66 / 0.45);
+  }
 }
 
 .exemplo {
@@ -158,62 +198,132 @@ tr:hover .empresa a {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 0.75rem;
-  margin-top: 1.25rem;
-  color: var(--tinta-suave);
-  font-size: 0.9375rem;
-}
-.exemplo button {
-  color: var(--tinta);
+  padding: 0.5rem var(--margem);
 }
 .vazio {
   display: grid;
+  flex: 1;
+  align-content: center;
   justify-items: start;
   gap: 1rem;
+  padding: 3rem var(--margem);
+  background: var(--amarelo);
+  color: var(--noite);
+}
+.vazio h2 {
+  max-width: 18ch;
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1.05;
+}
+.vazio p {
   max-width: 36rem;
-  padding: 2.5rem 0;
+}
+.vazio .botao {
+  background: var(--noite);
+  color: #fff;
+}
+.vazio .botao.claro {
+  border-color: var(--noite);
+  background: none;
+  color: var(--noite);
+}
+.vazio :focus-visible {
+  outline-color: var(--noite);
+}
+
+/* Com muitas vagas, a figurinha deita e ocupa um terço da altura. */
+.densa {
+  --figurinha: 16rem;
+}
+.densa ul {
+  gap: 0.625rem;
+}
+.densa .figurinha {
+  grid-template: auto 1fr / 4rem minmax(0, 1fr);
+  gap: 0 0.625rem;
+  max-width: 24rem;
+  min-height: 0;
+}
+.densa .foto {
+  grid-row: 1 / span 2;
+  height: auto;
+  min-height: 4rem;
+  font-size: 1.75rem;
+}
+.densa .legenda {
+  padding: 0 0 0.375rem;
+}
+.densa .tarja {
+  align-self: end;
+  justify-self: start;
 }
 
 @media (max-width: 720px) {
-  h1 {
-    font-size: 1.5rem;
+  .barra {
+    padding-bottom: 1rem;
   }
-  .chamada {
-    flex-direction: column;
-    align-items: stretch;
+  h1 {
+    font-size: 1.375rem;
   }
   .filtros {
-    grid-template-columns: minmax(0, 1fr) auto;
-    margin: 1.5rem 0 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.5rem;
+    width: 100%;
   }
-  .filtros > [type='search'] {
+  .filtros > input,
+  .so-cobrar {
     grid-column: 1 / -1;
+  }
+  .filtros > select {
+    padding-inline: 0.5rem;
+    text-overflow: ellipsis;
   }
   .so-cobrar {
-    padding: 0;
+    justify-content: center;
   }
-  thead {
-    display: none;
+  .album {
+    flex-direction: column;
+    flex-wrap: nowrap;
   }
-  table,
-  tbody {
-    display: block;
+  .pagina {
+    flex: 0 0 auto;
+    padding-bottom: 1.5rem;
   }
-  tbody tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.125rem 1rem;
-    padding: 0.875rem 0;
+  .pagina:last-child {
+    flex-grow: 1;
   }
-  td {
-    padding: 0;
+  .pagina h2 {
+    margin-bottom: 0.75rem;
   }
-  .silencio {
-    grid-area: 1 / 2;
-    text-align: right;
+  ul {
+    gap: 0.625rem;
   }
-  .cargo,
-  .situacao {
-    grid-column: 1 / -1;
-    font-size: 0.9375rem;
+  .figurinha {
+    grid-template: auto 1fr / 5.5rem minmax(0, 1fr);
+    gap: 0 0.75rem;
+    max-width: none;
+    min-height: 0;
+  }
+  .foto {
+    grid-row: 1 / span 2;
+    height: auto;
+    min-height: 5.5rem;
+    font-size: 2.5rem;
+  }
+  .legenda {
+    padding: 0 0 0.375rem;
+  }
+  .tarja {
+    align-self: end;
+    justify-self: start;
+  }
+  .espaco {
+    max-width: none;
+    min-height: 4rem;
+  }
+  .vazio h2 {
+    font-size: 2rem;
   }
 }

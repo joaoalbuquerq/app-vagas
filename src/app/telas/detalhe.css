@@ -1,12 +1,45 @@
+/* Topo na cor da etapa, com a figurinha da vaga. */
+.faixa {
+  margin: calc(var(--margem-painel) * -1) calc(var(--margem-painel) * -1) 0;
+  padding: var(--margem-painel);
+  background: var(--campo);
+  color: var(--sobre-campo);
+}
+.faixa :focus-visible {
+  outline-color: currentColor;
+}
+.nome {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.nome > div {
+  min-width: 0;
+}
+.foto {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border: 0.5rem solid var(--papel);
+  border-radius: 10px;
+  background: var(--foto);
+  color: var(--letra);
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
 .cargo {
-  margin: 0.25rem 0 0.75rem;
-  color: var(--tinta-suave);
+  margin: 0.25rem 0 0.625rem;
 }
 .estado.cobrar {
-  color: var(--carimbo-texto);
-}
-.estado.positivo {
-  color: var(--verde);
+  width: fit-content;
+  padding: 0.375rem 0.625rem;
+  border-radius: 5px;
+  background: var(--alerta);
+  color: #fff;
 }
 .colunas {
   display: grid;
@@ -35,7 +68,7 @@ section {
   align-content: start;
 }
 .acoes .botao {
-  padding-inline: 1rem;
+  padding-inline: 0.75rem;
 }
 .largo {
   width: 100%;
@@ -64,8 +97,8 @@ section {
   color: var(--verde);
 }
 .respostas .nao {
-  border-color: var(--carimbo-texto);
-  color: var(--carimbo-texto);
+  border-color: var(--vermelho);
+  color: var(--vermelho);
 }
 .respostas button:hover {
   background: var(--folha);
@@ -117,10 +150,24 @@ dd {
 }
 .excluir {
   margin-top: 1rem;
-  color: var(--carimbo-texto);
+  color: var(--vermelho);
 }
 @media (max-width: 720px) {
   .colunas {
     display: block;
+  }
+  .faixa {
+    margin-top: calc((var(--margem-painel) + env(safe-area-inset-top)) * -1);
+    padding-top: calc(var(--margem-painel) + env(safe-area-inset-top));
+  }
+  .nome {
+    align-items: start;
+    gap: 0.875rem;
+  }
+  .foto {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-width: 0.3125rem;
+    font-size: 1.75rem;
   }
 }

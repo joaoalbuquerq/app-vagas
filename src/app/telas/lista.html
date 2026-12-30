@@ -1,82 +1,97 @@
-<div class="chamada">
+<div class="barra">
   <h1>{{ titulo() }}</h1>
   @if (dados.acompanhadas().length) {
-    <a class="botao" routerLink="/nova">Adicionar vaga</a>
+    <div class="filtros" role="search">
+      <input
+        id="busca"
+        type="search"
+        aria-label="Buscar empresa, cargo ou contato"
+        placeholder="Buscar vaga"
+        [value]="filtro().busca"
+        (input)="filtrarPor({ busca: valor($event) })"
+      />
+      <select
+        id="filtro-situacao"
+        aria-label="Situação"
+        [value]="filtro().situacao"
+        (change)="filtrarPor({ situacao: $any(valor($event)) })"
+      >
+        <option value="">Todas as etapas</option>
+        @for (s of situacoes; track s.id) {
+          <option [value]="s.id">{{ s.nome }} ({{ totais()[s.id] ?? 0 }})</option>
+        }
+      </select>
+      <select
+        id="ordem"
+        aria-label="Ordenar por"
+        [value]="ordem()?.coluna ?? ''"
+        (change)="ordenarPor($any(valor($event)))"
+      >
+        <option value="">Mais urgentes</option>
+        <option value="silencio">Mais dias sem retorno</option>
+        <option value="empresa">Empresa, de A a Z</option>
+        <option value="cargo">Cargo, de A a Z</option>
+      </select>
+      <label class="so-cobrar">
+        <input
+          id="so-cobrar"
+          type="checkbox"
+          [checked]="filtro().soCobrar"
+          (change)="filtrarPor({ soCobrar: !filtro().soCobrar })"
+        />
+        Só para cobrar ({{ dados.paraCobrar().length }})
+      </label>
+    </div>
   }
 </div>
 
 @if (dados.acompanhadas().length) {
-  <div class="filtros" role="search">
-    <input
-      id="busca"
-      type="search"
-      aria-label="Buscar empresa, cargo ou contato"
-      placeholder="Buscar vaga"
-      [value]="filtro().busca"
-      (input)="filtrarPor({ busca: valor($event) })"
-    />
-    <select
-      id="filtro-situacao"
-      aria-label="Situação"
-      [value]="filtro().situacao"
-      (change)="filtrarPor({ situacao: $any(valor($event)) })"
-    >
-      <option value="">Todas as situações</option>
-      @for (s of situacoes; track s.id) {
-        <option [value]="s.id">{{ s.nome }} ({{ totais()[s.id] ?? 0 }})</option>
-      }
-    </select>
-    <label class="so-cobrar">
-      <input
-        id="so-cobrar"
-        type="checkbox"
-        [checked]="filtro().soCobrar"
-        (change)="filtrarPor({ soCobrar: !filtro().soCobrar })"
-      />
-      Só para cobrar ({{ dados.paraCobrar().length }})
-    </label>
-  </div>
-
   <p class="oculto" role="status">
     {{ lista().length === 1 ? '1 vaga' : lista().length + ' vagas' }} na lista
   </p>
   @if (lista().length) {
-    <table role="table">
-      <thead role="rowgroup">
-        <tr role="row">
-          @for (c of colunas; track c.id) {
-            <th role="columnheader" scope="col" [attr.aria-sort]="sentido(c.id)">
-              <button type="button" (click)="ordenarPor(c.id)">{{ c.nome }}</button>
-            </th>
+    <div class="album" [class.densa]="lista().length > 12">
+      @for (p of paginas(); track p.id) {
+        <section
+          class="pagina"
+          [attr.data-situacao]="p.id"
+          [attr.aria-labelledby]="'pagina-' + p.id"
+          [style.--n]="p.peso"
+        >
+          <h2 [id]="'pagina-' + p.id">
+            {{ p.nome }} <span>{{ p.vagas.length }}</span>
+          </h2>
+          @if (p.vagas.length) {
+            <ul>
+              @for (a of p.vagas; track a.vaga.id) {
+                <li
+                  class="figurinha"
+                  [class.colada]="coladas().has(a.vaga.id)"
+                  (animationend)="coladas.set(semColadas)"
+                >
+                  <span class="foto" aria-hidden="true">{{ iniciais(a.vaga.empresa) }}</span>
+                  <div class="legenda">
+                    <a [routerLink]="['/vaga', a.vaga.id]" aria-haspopup="dialog">{{
+                      a.vaga.empresa
+                    }}</a>
+                    <span class="cargo">{{ a.vaga.cargo }}</span>
+                  </div>
+                  @if (tarja(a); as t) {
+                    <p class="tarja" [class.cobrar]="a.cobrar">{{ t }}</p>
+                  }
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="espaco">Nenhuma vaga nesta etapa</p>
           }
-        </tr>
-      </thead>
-      <tbody role="rowgroup">
-        @for (a of lista(); track a.vaga.id) {
-          <tr role="row" [class.encerrada]="a.encerrada">
-            <td role="cell" class="empresa">
-              <a [routerLink]="['/vaga', a.vaga.id]" aria-haspopup="dialog">{{ a.vaga.empresa }}</a>
-            </td>
-            <td role="cell" class="cargo">{{ a.vaga.cargo }}</td>
-            <td role="cell" class="silencio" [class.cobrar]="a.cobrar">
-              @if (a.esperando) {
-                {{ a.silencio ? dias(a.silencio) : 'menos de 1 dia' }}
-              }
-            </td>
-            <td role="cell" class="situacao" [attr.data-situacao]="a.situacao">
-              <span class="nome">{{ nomeSituacao(a.situacao) }}</span>
-              @if (a.proxima; as e) {
-                <span class="quando">{{ quando(e) }}</span>
-              }
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+        </section>
+      }
+    </div>
   } @else {
     <div class="vazio">
       <h2>Nenhuma vaga com esses filtros</h2>
-      <button type="button" class="botao claro" (click)="limparFiltros()">Limpar filtros</button>
+      <button type="button" class="botao" (click)="limparFiltros()">Limpar filtros</button>
     </div>
   }
   @if (dados.exemplo()) {

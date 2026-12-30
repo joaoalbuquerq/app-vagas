@@ -11,7 +11,14 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { Armazenamento } from '../dados/armazenamento';
 import { comHora, curta, dias, extensa, relativa, somarDias } from '../dados/datas';
-import { Vaga, jaPassou, mensagemDeCobranca, nomeSituacao, numeroWhatsApp } from '../dados/vaga';
+import {
+  Vaga,
+  iniciais,
+  jaPassou,
+  mensagemDeCobranca,
+  nomeSituacao,
+  numeroWhatsApp,
+} from '../dados/vaga';
 
 @Component({
   imports: [RouterLink],
@@ -30,6 +37,7 @@ export class Detalhe {
   protected readonly copia = signal<'' | 'copiada' | 'falhou'>('');
 
   protected readonly nomeSituacao = nomeSituacao;
+  protected readonly iniciais = iniciais;
 
   protected readonly estado = computed(() => {
     const a = this.item();
