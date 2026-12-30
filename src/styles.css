@@ -1,60 +1,62 @@
 @font-face {
-  font-family: 'Rubik';
-  src: url('@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');
-  font-weight: 300 900;
+  font-family: 'Barlow';
+  src: url('@fontsource/barlow/files/barlow-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('@fontsource/barlow/files/barlow-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('@fontsource/barlow/files/barlow-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2')
+    format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2')
+    format('woff2');
+  font-weight: 700;
   font-display: swap;
 }
 
-/* Álbum de figurinhas: barra azul-noite, um campo de cor por etapa e moldura branca. */
+/* Painel de rodoviária: verde de placa de estrada, amarelo para o que pede ação. */
 :root {
   color-scheme: light dark;
-  --noite: #1b1464;
-  --amarelo: #ffc61a;
-  --capa: light-dark(#1b1464, #0c0833);
-  --capa-linha: #7c76c4;
-  --papel: light-dark(#ffffff, #17114d);
-  --folha: light-dark(#eceaf8, #292264);
-  --tinta: light-dark(#1b1464, #f1effc);
-  --tinta-suave: light-dark(#4f4a80, #bdb8e2);
-  --linha: light-dark(#dad7ee, #38307c);
-  --linha-forte: light-dark(#7d78a8, #7c76c4);
-  --acao: light-dark(#1b1464, #ffc61a);
-  --sobre-acao: light-dark(#ffffff, #1b1464);
+  --letra-painel: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --letra-texto: 'Barlow', system-ui, sans-serif;
+  --painel: #07452f;
+  --painel-claro: #0b5c3f;
+  --painel-linha: #1f6b4e;
+  --painel-suave: #c4e3d5;
+  --painel-apagado: #9cc7b5;
+  --amarelo: #ffd21f;
+  --mata: #07301f;
+  --papel: light-dark(#ffffff, #06291b);
+  --folha: light-dark(#e6f1ec, #0d4530);
+  --tinta: light-dark(#07301f, #eef8f3);
+  --tinta-suave: light-dark(#3f6152, #b0d2c3);
+  --linha: light-dark(#cde0d7, #1c583f);
+  --linha-forte: light-dark(#5c8071, #6b9e88);
+  --acao: light-dark(#07452f, #ffd21f);
+  --sobre-acao: light-dark(#ffffff, #07301f);
   --alerta: #b3240a;
   --vermelho: light-dark(#b3240a, #ff9c85);
-  --verde: light-dark(#006b3c, #5fd39c);
-  --raio: 8px;
-  --margem: clamp(1rem, 2.25vw, 2rem);
+  --verde: light-dark(#0a6643, #6fdca8);
+  --raio: 4px;
+  --margem: clamp(1rem, 2.75vw, 2.5rem);
   --margem-painel: 1.5rem;
-}
-
-/* A cor de cada etapa, usada na página do álbum e no topo do detalhe. */
-[data-situacao] {
-  --campo: light-dark(#cfcde6, #2f2a5e);
-  --sobre-campo: var(--tinta);
-  --foto: #6d6994;
-  --letra: #ffffff;
-}
-[data-situacao='aguardando'] {
-  --campo: light-dark(#ff5a36, #8a2812);
-  --sobre-campo: light-dark(#1b1464, #ffffff);
-  --foto: #c22f12;
-}
-[data-situacao='entrevista'] {
-  --campo: light-dark(#ffc61a, #6b4f00);
-  --sobre-campo: light-dark(#1b1464, #ffffff);
-  --foto: light-dark(#1b1464, #ffc61a);
-  --letra: light-dark(#ffc61a, #1b1464);
-}
-[data-situacao='candidatura'] {
-  --campo: light-dark(#2b63f0, #14378f);
-  --sobre-campo: #ffffff;
-  --foto: light-dark(#123a9e, #2b63f0);
-}
-[data-situacao='proposta'] {
-  --campo: light-dark(#00854b, #004d2b);
-  --sobre-campo: #ffffff;
-  --foto: light-dark(#005c33, #00854b);
 }
 
 *,
@@ -64,12 +66,9 @@
 }
 body {
   margin: 0;
-  background: var(--papel);
-  color: var(--tinta);
-  font:
-    400 1rem/1.5 'Rubik',
-    system-ui,
-    sans-serif;
+  background: var(--painel);
+  color: #fff;
+  font: 400 1rem/1.5 var(--letra-texto);
   -webkit-text-size-adjust: 100%;
 }
 h1,
@@ -78,10 +77,15 @@ h3,
 p {
   margin: 0;
 }
-h2 {
-  font-size: 1.5rem;
+h1,
+h2,
+h3 {
+  font-family: var(--letra-painel);
   font-weight: 700;
-  line-height: 1.15;
+}
+h2 {
+  font-size: 2rem;
+  line-height: 1.1;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -89,8 +93,8 @@ h2:focus {
   outline: none;
 }
 h3 {
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
 }
 a {
   color: inherit;
@@ -102,7 +106,7 @@ a {
 }
 ::selection {
   background: var(--amarelo);
-  color: var(--noite);
+  color: var(--mata);
 }
 [hidden] {
   display: none !important;
@@ -269,7 +273,7 @@ article section .campo {
 }
 
 dialog::backdrop {
-  background: rgb(12 20 45 / 0.6);
+  background: rgb(2 20 13 / 0.7);
 }
 html:has(dialog[open]) {
   overflow: hidden;

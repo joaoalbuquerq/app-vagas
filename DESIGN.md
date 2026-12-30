@@ -1,103 +1,100 @@
 ---
 name: Minhas vagas
-description: Um álbum de figurinhas para acompanhar a busca de emprego.
+description: Um painel de rodoviária para acompanhar a busca de emprego.
 colors:
-  noite: "#1b1464"
-  amarelo: "#ffc61a"
-  coral: "#ff5a36"
-  azul: "#2b63f0"
-  verde: "#00854b"
-  lilas: "#cfcde6"
+  painel: "#07452f"
+  painel-claro: "#0b5c3f"
+  painel-linha: "#1f6b4e"
+  painel-suave: "#c4e3d5"
+  painel-apagado: "#9cc7b5"
+  amarelo: "#ffd21f"
+  mata: "#07301f"
+  branco: "#ffffff"
+  folha: "#e6f1ec"
   alerta: "#b3240a"
-  papel: "#ffffff"
-  folha: "#eceaf8"
-  tinta-suave: "#4f4a80"
 typography:
-  display:
-    fontFamily: "Rubik, system-ui, sans-serif"
-    fontSize: "5rem"
-    fontWeight: 900
+  numero:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "3.25rem"
+    fontWeight: 700
     lineHeight: 1
-    letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Rubik, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 900
-    lineHeight: 1.15
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 700
+    lineHeight: 1.1
+  linha:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 600
+    lineHeight: 1.1
   body:
-    fontFamily: "Rubik, system-ui, sans-serif"
+    fontFamily: "Barlow, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
 rounded:
-  foto: "5px"
-  controle: "8px"
-  figurinha: "10px"
+  controle: "4px"
+  popup: "6px"
 components:
   button-primary:
-    backgroundColor: "{colors.noite}"
-    textColor: "{colors.papel}"
+    backgroundColor: "{colors.amarelo}"
+    textColor: "{colors.mata}"
     rounded: "{rounded.controle}"
   button-add:
-    backgroundColor: "{colors.amarelo}"
-    textColor: "{colors.noite}"
+    backgroundColor: "{colors.mata}"
+    textColor: "{colors.branco}"
     rounded: "{rounded.controle}"
-  figurinha:
-    backgroundColor: "{colors.papel}"
-    textColor: "{colors.noite}"
-    rounded: "{rounded.figurinha}"
 ---
 
 # Design System: Minhas vagas
 
 ## Overview
 
-**Creative North Star: "Álbum de figurinhas"**
+**Creative North Star: "Painel de rodoviária"**
 
-Cada empresa é uma figurinha colada na página colorida da sua etapa. A cor diz em que etapa a vaga está antes de qualquer leitura. Os controles são os comuns da web: busca, seletores, botões e links.
+A tela inicial é um painel de partidas: uma linha grande por vaga, com o que vem primeiro no topo. O verde e o amarelo vêm das placas de estrada do Brasil. A maquete de origem é a opção "Painel de rodoviária" do impeccable.
 
 **Key Characteristics:**
 
-- Um campo inteiro de cor por etapa, sem bordas entre eles.
-- Moldura branca e iniciais enormes.
-- Uma barra azul-noite para tudo o que comanda a tela.
+- Faixa amarela com o nome, a busca e as ações.
+- Contagem por etapa em números grandes, que também é o filtro.
+- Uma linha por vaga: empresa e cargo, etapa, prazo ou data, e o botão de cobrar.
 
 ## Colors
 
-Os valores vivem em `src/styles.css`, com a versão do tema escuro em `light-dark()`.
+Os valores vivem em `src/styles.css`. O painel é igual nos temas claro e escuro; só o popup muda, com `light-dark()`.
 
-- **Aguardando retorno:** coral. **Entrevista marcada:** amarelo. **Candidatura enviada:** azul. **Proposta recebida:** verde. **Não aprovado e Desisti:** lilás.
-- `[data-situacao]` define `--campo`, `--sobre-campo`, `--foto` e `--letra`; use esses nomes, não a cor direta.
+**The Amarelo é Ação Rule.** Dentro do painel, o amarelo marca apenas o que pede ação: o prazo vencido e o botão de cobrar. O vermelho aparece só no popup, para recusa, erro ou exclusão, e na faixa de falha ao salvar.
 
-**The Cor é Etapa Rule.** Uma cor de etapa nunca é usada como enfeite. O vermelho de alerta significa só "cobrar" ou uma ação destrutiva.
+`app-lista` redefine `--acao`, `--tinta` e `--folha` para o fundo verde, e `.capa` para o fundo amarelo. Use esses nomes nos componentes, não a cor direta.
 
 ## Typography
 
-Só Rubik. Peso 900 nas iniciais, no nome do app e no título de cada página do álbum; 500 a 700 nos demais títulos, nomes e botões; 400 no texto.
+Barlow Condensed nos títulos, nos números e nas linhas do painel. Barlow no cargo, nos controles e no texto corrido.
 
 ## Layout
 
-As páginas do álbum se distribuem por `flex`, com largura proporcional à quantidade de vagas, e preenchem a tela. Acima de 12 vagas, ou abaixo de 720px, a figurinha deita e ocupa menos altura. No celular as páginas ficam uma sob a outra.
+Tabela de quatro colunas no computador. Até 860px, cada vaga vira um bloco: empresa e prazo em cima, etapa e botão embaixo. Até 1100px, a contagem ocupa duas linhas de três. Acima de 12 vagas, as linhas ficam mais baixas.
 
 ## Elevation & Depth
 
-Plano. Só o popup tem sombra, e a figurinha no instante em que é colada.
+Plano. Só o popup tem sombra.
 
 ## Shapes
 
-Raio de 10px na figurinha, 8px nos controles, 5px na área de cor e na tarja.
+Raio de 4px nos controles e 6px no popup. O painel não tem cantos arredondados.
 
 ## Components
 
-- **Figurinha:** iniciais, empresa, cargo e tarja com o prazo ou a data. A figurinha inteira abre a vaga.
-- **Tarja:** lilás-claro para informação, vermelha para cobrar.
-- **Espaço vazio:** contorno tracejado na cor do texto da página.
-- **Topo do detalhe:** campo na cor da etapa com a figurinha pequena.
-- **Colar:** a figurinha que mudou de etapa assenta na página nova em 420ms; sem animação para quem prefere menos movimento.
+- **Linha:** a linha inteira abre a vaga. Encerradas ficam apagadas, no fim.
+- **Contagem:** a etapa escolhida fica branca. "Encerradas" junta "Não aprovado" e "Desisti".
+- **Virar:** quando a vaga muda de etapa, os textos da linha giram como as palhetas do painel, em 480ms, depois que o popup fecha. Sem animação para quem prefere menos movimento.
+- **Topo do detalhe:** repete a linha do painel em tamanho maior.
 
 ## Do's and Don'ts
 
-- Do: manter todas as figurinhas de uma página do mesmo tamanho.
-- Do: conferir contraste nos dois temas ao mexer em `--campo`.
-- Don't: criar cartões cinza ou bordas entre as páginas do álbum.
-- Don't: usar uma segunda família de letra.
+- Do: manter uma vaga por linha e a urgência no topo.
+- Do: conferir contraste nos dois temas ao mexer nas cores do popup.
+- Don't: dar uma cor para cada etapa.
+- Don't: usar amarelo como enfeite dentro do painel.

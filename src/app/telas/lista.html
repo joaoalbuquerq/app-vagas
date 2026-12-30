@@ -1,93 +1,113 @@
-<div class="barra">
-  <h1>{{ titulo() }}</h1>
+<header class="capa">
+  <h1>Minhas vagas</h1>
   @if (dados.acompanhadas().length) {
-    <div class="filtros" role="search">
-      <input
-        id="busca"
-        type="search"
-        aria-label="Buscar empresa, cargo ou contato"
-        placeholder="Buscar vaga"
-        [value]="filtro().busca"
-        (input)="filtrarPor({ busca: valor($event) })"
-      />
-      <select
-        id="filtro-situacao"
-        aria-label="Situação"
-        [value]="filtro().situacao"
-        (change)="filtrarPor({ situacao: $any(valor($event)) })"
-      >
-        <option value="">Todas as etapas</option>
-        @for (s of situacoes; track s.id) {
-          <option [value]="s.id">{{ s.nome }} ({{ totais()[s.id] ?? 0 }})</option>
-        }
-      </select>
-      <select
-        id="ordem"
-        aria-label="Ordenar por"
-        [value]="ordem()?.coluna ?? ''"
-        (change)="ordenarPor($any(valor($event)))"
-      >
-        <option value="">Mais urgentes</option>
-        <option value="silencio">Mais dias sem retorno</option>
-        <option value="empresa">Empresa, de A a Z</option>
-        <option value="cargo">Cargo, de A a Z</option>
-      </select>
-      <label class="so-cobrar">
-        <input
-          id="so-cobrar"
-          type="checkbox"
-          [checked]="filtro().soCobrar"
-          (change)="filtrarPor({ soCobrar: !filtro().soCobrar })"
-        />
-        Só para cobrar ({{ dados.paraCobrar().length }})
-      </label>
-    </div>
+    <input
+      id="busca"
+      type="search"
+      aria-label="Buscar empresa, cargo ou contato"
+      placeholder="Buscar vaga"
+      [value]="filtro().busca"
+      (input)="filtrarPor({ busca: valor($event) })"
+    />
   }
-</div>
+  <a class="botao claro ajustes" routerLink="/ajustes" aria-label="Backup e ajustes">
+    <span class="so-largo">Backup e ajustes</span><span class="so-estreito">Ajustes</span>
+  </a>
+  <a class="botao adicionar" routerLink="/nova" aria-label="Adicionar vaga">
+    <span class="so-largo">Adicionar vaga</span><span class="so-estreito">Adicionar</span>
+  </a>
+</header>
 
 @if (dados.acompanhadas().length) {
+  <div class="etapas" role="group" aria-label="Filtrar por etapa">
+    @for (e of etapas(); track e.id) {
+      <button
+        type="button"
+        [attr.data-etapa]="e.id"
+        [attr.aria-pressed]="filtro().situacao === e.id"
+        (click)="filtrarPor({ situacao: e.id })"
+      >
+        <b>{{ e.total }}</b> {{ e.nome }}
+      </button>
+    }
+  </div>
+
+  <div class="resumo">
+    <h2>{{ titulo() }}</h2>
+    <label class="so-cobrar">
+      <input
+        id="so-cobrar"
+        type="checkbox"
+        [checked]="filtro().soCobrar"
+        (change)="filtrarPor({ soCobrar: !filtro().soCobrar })"
+      />
+      Só para cobrar
+    </label>
+    <select
+      id="ordem"
+      aria-label="Ordenar por"
+      [value]="ordem()?.coluna ?? ''"
+      (change)="ordenarPor($any(valor($event)))"
+    >
+      <option value="">Mais urgentes</option>
+      <option value="silencio">Mais dias sem retorno</option>
+      <option value="empresa">Empresa, de A a Z</option>
+      <option value="cargo">Cargo, de A a Z</option>
+    </select>
+  </div>
+
   <p class="oculto" role="status">
     {{ lista().length === 1 ? '1 vaga' : lista().length + ' vagas' }} na lista
   </p>
   @if (lista().length) {
-    <div class="album" [class.densa]="lista().length > 12">
-      @for (p of paginas(); track p.id) {
-        <section
-          class="pagina"
-          [attr.data-situacao]="p.id"
-          [attr.aria-labelledby]="'pagina-' + p.id"
-          [style.--n]="p.peso"
-        >
-          <h2 [id]="'pagina-' + p.id">
-            {{ p.nome }} <span>{{ p.vagas.length }}</span>
-          </h2>
-          @if (p.vagas.length) {
-            <ul>
-              @for (a of p.vagas; track a.vaga.id) {
-                <li
-                  class="figurinha"
-                  [class.colada]="coladas().has(a.vaga.id)"
-                  (animationend)="coladas.set(semColadas)"
-                >
-                  <span class="foto" aria-hidden="true">{{ iniciais(a.vaga.empresa) }}</span>
-                  <div class="legenda">
-                    <a [routerLink]="['/vaga', a.vaga.id]" aria-haspopup="dialog">{{
-                      a.vaga.empresa
-                    }}</a>
-                    <span class="cargo">{{ a.vaga.cargo }}</span>
-                  </div>
-                  @if (tarja(a); as t) {
-                    <p class="tarja" [class.cobrar]="a.cobrar">{{ t }}</p>
-                  }
-                </li>
+    <!-- Os papéis são explícitos porque no celular o CSS troca o "display" da tabela. -->
+    <table role="table" class="painel-vagas" [class.densa]="lista().length > 12">
+      <thead class="oculto" role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">Empresa e cargo</th>
+          <th role="columnheader" scope="col">Etapa</th>
+          <th role="columnheader" scope="col">Prazo ou data</th>
+          <th role="columnheader" scope="col">Ação</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        @for (a of lista(); track a.vaga.id) {
+          <tr
+            role="row"
+            [attr.data-situacao]="a.situacao"
+            [class.cobrar]="a.cobrar"
+            [class.encerrada]="a.encerrada"
+            [class.virada]="viradas().has(a.vaga.id)"
+            (animationend)="viradas.set(semViradas)"
+          >
+            <td role="cell" class="empresa">
+              <a [routerLink]="['/vaga', a.vaga.id]" aria-haspopup="dialog">{{ a.vaga.empresa }}</a>
+              <small>{{ a.vaga.cargo }}</small>
+            </td>
+            <td role="cell" class="etapa">
+              <span class="palheta">{{ nomeSituacao(a.situacao) }}</span>
+            </td>
+            <td role="cell" class="quando">
+              <span class="palheta">{{ quando(a) }}</span>
+              @if (a.esperando) {
+                <small>sem retorno</small>
               }
-            </ul>
-          } @else {
-            <p class="espaco">Nenhuma vaga nesta etapa</p>
-          }
-        </section>
-      }
-    </div>
+            </td>
+            <td role="cell" class="acao">
+              @if (a.cobrar) {
+                <a
+                  class="botao"
+                  [routerLink]="['/vaga', a.vaga.id]"
+                  [attr.aria-label]="'Cobrar retorno: ' + a.vaga.empresa"
+                  aria-haspopup="dialog"
+                  >Cobrar retorno</a
+                >
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
   } @else {
     <div class="vazio">
       <h2>Nenhuma vaga com esses filtros</h2>

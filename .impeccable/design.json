@@ -1,99 +1,97 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T20:12:12.000Z",
+  "generatedAt": "2026-12-30T21:59:31.359Z",
   "title": "Design System: Minhas vagas",
   "extensions": {
     "colorMeta": {
-      "noite": {
+      "painel": {
         "role": "primary",
-        "displayName": "Azul-noite",
-        "canonical": "#1b1464"
+        "displayName": "Verde do painel",
+        "canonical": "#07452f"
       },
-      "coral": {
-        "role": "stage",
-        "displayName": "Aguardando retorno",
-        "canonical": "#ff5a36"
+      "painel-claro": {
+        "role": "surface",
+        "displayName": "Verde da contagem",
+        "canonical": "#0b5c3f"
       },
       "amarelo": {
-        "role": "stage",
-        "displayName": "Entrevista marcada",
-        "canonical": "#ffc61a"
+        "role": "accent",
+        "displayName": "Amarelo de placa",
+        "canonical": "#ffd21f"
       },
-      "azul": {
-        "role": "stage",
-        "displayName": "Candidatura enviada",
-        "canonical": "#2b63f0"
+      "mata": {
+        "role": "ink",
+        "displayName": "Verde-mata",
+        "canonical": "#07301f"
       },
-      "verde": {
-        "role": "stage",
-        "displayName": "Proposta recebida",
-        "canonical": "#00854b"
-      },
-      "lilas": {
-        "role": "stage",
-        "displayName": "Encerradas",
-        "canonical": "#cfcde6"
+      "alerta": {
+        "role": "danger",
+        "displayName": "Alerta",
+        "canonical": "#b3240a"
       }
     },
     "motion": [
       {
-        "name": "colar",
-        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Figurinha que mudou de etapa."
+        "name": "virar",
+        "value": "480ms cubic-bezier(0.3, 0, 0.2, 1)",
+        "purpose": "Linha da vaga que mudou de etapa."
       }
     ],
     "breakpoints": [
       {
         "name": "celular",
-        "value": "720px"
+        "value": "860px"
+      },
+      {
+        "name": "contagem em duas linhas",
+        "value": "1100px"
       }
     ]
   },
   "components": [
     {
-      "name": "Figurinha",
-      "kind": "card",
-      "refersTo": "figurinha",
-      "description": "Uma vaga na página da sua etapa.",
-      "html": "<div class=\"ds-fig\"><b>LP</b><strong>Lumina Pagamentos</strong><em>Cobrar: 19 dias</em></div>",
-      "css": ".ds-fig{width:232px;padding:9px;border-radius:10px;background:#fff;color:#1b1464;display:grid;gap:8px;font-family:Rubik,sans-serif}.ds-fig b{display:grid;place-items:center;height:124px;border-radius:5px;background:#c22f12;color:#fff;font-size:80px;font-weight:900}.ds-fig em{padding:6px 8px;border-radius:5px;background:#b3240a;color:#fff;font-style:normal;font-weight:600}"
+      "name": "Linha do painel",
+      "kind": "row",
+      "refersTo": "linha",
+      "description": "Uma vaga no painel.",
+      "html": "<div class=\"ds-linha\"><strong>Lumina Pagamentos</strong><span>Aguardando retorno</span><em>19 dias</em></div>",
+      "css": ".ds-linha{display:flex;gap:40px;padding:20px 40px;background:#07452f;color:#fff;font:600 28px/1.1 'Barlow Condensed',sans-serif}.ds-linha em{color:#ffd21f;font-style:normal}"
     },
     {
-      "name": "Adicionar vaga",
+      "name": "Cobrar retorno",
       "kind": "button",
-      "refersTo": "button-add",
-      "description": "Ação principal da barra.",
-      "html": "<button class=\"ds-add\">Adicionar vaga</button>",
-      "css": ".ds-add{min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:#ffc61a;color:#1b1464;font:600 16px Rubik,sans-serif}.ds-add:hover{background:#ffd75c}.ds-add:focus-visible{outline:3px solid #1b1464;outline-offset:2px}"
+      "refersTo": "button-primary",
+      "description": "Ação da linha que passou do prazo.",
+      "html": "<button class=\"ds-cobrar\">Cobrar retorno</button>",
+      "css": ".ds-cobrar{min-height:44px;padding:8px 18px;border:0;border-radius:4px;background:#ffd21f;color:#07301f;font:600 17px Barlow,sans-serif}"
     }
   ],
   "narrative": {
-    "northStar": "Álbum de figurinhas",
-    "overview": "Cada empresa é uma figurinha colada na página colorida da sua etapa.",
+    "northStar": "Painel de rodoviária",
+    "overview": "Um painel de partidas: uma linha grande por vaga, com o que vem primeiro no topo.",
     "keyCharacteristics": [
-      "Um campo inteiro de cor por etapa, sem bordas entre eles.",
-      "Moldura branca e iniciais enormes.",
-      "Uma barra azul-noite para tudo o que comanda a tela."
+      "Faixa amarela com o nome, a busca e as ações.",
+      "Contagem por etapa em números grandes, que também é o filtro.",
+      "Uma linha por vaga."
     ],
     "rules": [
       {
-        "name": "The Cor é Etapa Rule",
-        "body": "Uma cor de etapa nunca é usada como enfeite. O vermelho de alerta significa só \"cobrar\" ou uma ação destrutiva.",
+        "name": "The Amarelo é Ação Rule",
+        "body": "Dentro do painel, o amarelo marca apenas o que pede ação.",
         "section": "colors"
       }
     ],
     "dos": [
-      "manter todas as figurinhas de uma página do mesmo tamanho.",
-      "conferir contraste nos dois temas ao mexer em `--campo`."
+      "manter uma vaga por linha e a urgência no topo."
     ],
     "donts": [
-      "criar cartões cinza ou bordas entre as páginas do álbum.",
-      "usar uma segunda família de letra."
+      "dar uma cor para cada etapa.",
+      "usar amarelo como enfeite dentro do painel."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "040b12e2e687d4c814c88f2cb4d1face681699f800029e266b4cf7df263a2e2b"
+    "digest": "ac5ef7066434e8b3cc32abbe4ed4dcf4a98f8acfc4d6bb3288efc1dfed38647b"
   }
 }

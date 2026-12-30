@@ -1,196 +1,226 @@
+/* O painel é verde nos dois temas; aqui dentro, a ação é sempre amarela. */
 :host {
+  --acao: var(--amarelo);
+  --sobre-acao: var(--mata);
+  --tinta: #fff;
+  --linha-forte: var(--painel-suave);
+  --folha: var(--painel-claro);
+  --linha: var(--painel-linha);
   display: flex;
   flex: 1;
   flex-direction: column;
+  background: var(--painel);
+  color: #fff;
 }
-.barra {
+
+.capa {
+  --acao: var(--mata);
+  --sobre-acao: #fff;
+  --tinta: var(--mata);
+  --linha-forte: var(--mata);
+  --folha: #ffe06a;
+  --linha: #f2c200;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: calc(1.25rem + env(safe-area-inset-top)) var(--margem) 1.25rem;
+  background: var(--amarelo);
+  color: var(--mata);
+}
+h1 {
+  margin-right: auto;
+  white-space: nowrap;
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.capa input {
+  width: 18.75rem;
+  border-color: transparent;
+  background: #fff;
+}
+.capa ::placeholder {
+  color: #4c6559;
+}
+.so-estreito {
+  display: none;
+}
+
+/* Contagem por etapa: também é o filtro. */
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: var(--painel-claro);
+}
+.etapas button {
+  display: grid;
+  align-content: start;
+  padding: 1.125rem 0.75rem 1.125rem 1.5rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.etapas button:first-child {
+  padding-left: var(--margem);
+}
+.etapas b {
+  display: block;
+  font: 700 3.25rem/1 var(--letra-painel);
+  font-variant-numeric: tabular-nums;
+}
+.etapas button:hover {
+  background: var(--painel-linha);
+}
+.etapas [aria-pressed='true'],
+.etapas [aria-pressed='true']:hover {
+  background: #fff;
+  color: var(--painel);
+}
+.etapas button:focus-visible {
+  outline-offset: -5px;
+}
+.etapas [aria-pressed='true']:focus-visible {
+  outline-color: var(--painel);
+}
+
+.resumo {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding: 0.25rem var(--margem) 1.25rem;
-  background: var(--capa);
-  color: #fff;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem var(--margem);
 }
-.barra :focus-visible {
-  outline-color: var(--amarelo);
-}
-h1 {
-  font-size: 1.625rem;
-  font-weight: 500;
-  line-height: 1.15;
-  text-wrap: balance;
-}
-.filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.filtros > input,
-.filtros > select {
-  width: auto;
-  border-color: transparent;
-}
-.filtros > input {
-  flex: 1 1 13rem;
+.resumo h2 {
+  margin-right: auto;
+  font-size: 1.5rem;
 }
 .so-cobrar {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0 0.875rem;
-  border: 2px solid var(--capa-linha);
-  border-radius: var(--raio);
-  white-space: nowrap;
   cursor: pointer;
 }
-.so-cobrar:hover {
-  border-color: #fff;
-}
-.so-cobrar:has(:checked) {
-  border-color: var(--amarelo);
-  background: var(--amarelo);
-  color: var(--noite);
-}
 .so-cobrar input {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.375rem;
+  height: 1.375rem;
   min-height: 0;
   margin: 0;
-  accent-color: var(--noite);
+  accent-color: var(--amarelo);
+}
+.resumo select {
+  width: auto;
+  background: var(--painel);
 }
 
-/* Cada etapa é um campo de cor. O tamanho acompanha a quantidade de vagas,
-   e a última linha sempre preenche a tela. */
-.album {
-  --figurinha: 14.5rem;
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
+.painel-vagas {
+  width: 100%;
+  border-collapse: collapse;
 }
-.pagina {
-  flex: var(--n) 1 calc(var(--figurinha) * min(var(--n), 2) + 5rem);
-  min-width: 0;
-  padding: 1.375rem var(--margem) 2rem;
-  background: var(--campo);
-  color: var(--sobre-campo);
-}
-.pagina h2 {
-  margin-bottom: 1rem;
-  font-weight: 900;
-}
-.pagina h2 span {
-  font-weight: 500;
-}
-ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(var(--figurinha), 100%), 1fr));
-  gap: 1.125rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.figurinha {
+tbody tr {
   position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  max-width: 18rem;
-  min-height: 16.25rem;
-  padding: 0.5625rem;
-  border-radius: 10px;
-  background: var(--papel);
-  color: var(--tinta);
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 150ms ease-out;
 }
-.figurinha:hover {
-  transform: translateY(-4px);
+tbody tr:hover {
+  background: var(--painel-claro);
 }
-.foto {
-  display: grid;
-  place-items: center;
-  height: 7.75rem;
-  border-radius: 5px;
-  background: var(--foto);
-  color: var(--letra);
-  font-size: 5rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-.legenda {
-  display: grid;
-  align-content: start;
-  gap: 0.125rem;
-  min-width: 0;
-  padding: 0.5625rem 0.25rem 0.75rem;
+td {
+  height: 4.875rem;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--painel-linha);
+  font: 600 1.75rem/1.1 var(--letra-painel);
   overflow-wrap: anywhere;
 }
-.legenda a {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  line-height: 1.25;
+.empresa {
+  width: 38%;
+  padding-left: var(--margem);
+  font-size: 2rem;
+}
+.etapa {
+  width: 24%;
+}
+.acao {
+  width: 13.75rem;
+  padding-right: var(--margem);
+  text-align: right;
+}
+td small {
+  display: block;
+  margin-top: 0.1875rem;
+  color: var(--painel-suave);
+  font: 400 1rem/1.3 var(--letra-texto);
+}
+.empresa a {
   text-decoration: none;
 }
-/* O link da empresa vale para a figurinha toda. */
-.legenda a::after {
+/* O link da empresa vale para a linha toda. */
+.empresa a::after {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 10px;
 }
-.figurinha:hover a {
+tr:hover .empresa a {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
-.legenda a:focus-visible {
+.empresa a:focus-visible {
   outline: none;
 }
-.legenda a:focus-visible::after {
-  outline: 4px solid var(--sobre-campo);
-  outline-offset: 2px;
+.empresa a:focus-visible::after {
+  outline: 3px solid var(--amarelo);
+  outline-offset: -3px;
 }
-.cargo {
-  color: var(--tinta-suave);
-  font-size: 0.9375rem;
-  line-height: 1.3;
+.acao .botao {
+  position: relative;
+  font: 600 1.0625rem/1.2 var(--letra-texto);
+  white-space: nowrap;
 }
-.tarja {
-  padding: 0.375rem 0.5rem;
-  border-radius: 5px;
-  background: var(--folha);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
+.cobrar .quando .palheta {
+  color: var(--amarelo);
 }
-.tarja.cobrar {
-  background: var(--alerta);
-  color: #fff;
+.encerrada td {
+  color: var(--painel-apagado);
 }
-.espaco {
-  display: grid;
-  place-items: center;
-  max-width: 18rem;
-  min-height: 7.5rem;
-  padding: 1rem;
-  border: 2px dashed currentColor;
-  border-radius: 10px;
-  text-align: center;
+.palheta {
+  display: inline-block;
 }
 
-/* A figurinha que mudou de etapa é colada na página nova. */
+/* A linha que mudou de etapa vira como as palhetas do painel. */
 @media (prefers-reduced-motion: no-preference) {
-  .colada {
-    z-index: 1;
-    animation: colar 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  .virada .palheta {
+    transform-origin: 50% 0;
+    backface-visibility: hidden;
+    animation: virar 480ms cubic-bezier(0.3, 0, 0.2, 1);
   }
 }
-@keyframes colar {
+@keyframes virar {
   from {
-    transform: translateY(-1.5rem) scale(1.14) rotate(-5deg);
-    box-shadow: 0 1.5rem 2rem rgb(18 13 66 / 0.45);
+    transform: perspective(20rem) rotateX(-90deg);
   }
+  70% {
+    transform: perspective(20rem) rotateX(12deg);
+  }
+}
+
+/* Com muitas vagas, as linhas encolhem para caber mais na tela. */
+.densa td {
+  height: 3.75rem;
+  padding-block: 0.375rem;
+  font-size: 1.375rem;
+}
+.densa .empresa {
+  font-size: 1.5rem;
+}
+.densa td small {
+  margin-top: 0;
+  font-size: 0.9375rem;
 }
 
 .exemplo {
@@ -198,7 +228,8 @@ ul {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 0.75rem;
-  padding: 0.5rem var(--margem);
+  padding: 0.75rem var(--margem) calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--painel-linha);
 }
 .vazio {
   display: grid;
@@ -207,123 +238,149 @@ ul {
   justify-items: start;
   gap: 1rem;
   padding: 3rem var(--margem);
-  background: var(--amarelo);
-  color: var(--noite);
 }
 .vazio h2 {
-  max-width: 18ch;
-  font-size: 2.75rem;
-  font-weight: 900;
+  max-width: 20ch;
+  font-size: 3.25rem;
   line-height: 1.05;
 }
 .vazio p {
   max-width: 36rem;
 }
-.vazio .botao {
-  background: var(--noite);
-  color: #fff;
-}
-.vazio .botao.claro {
-  border-color: var(--noite);
-  background: none;
-  color: var(--noite);
-}
-.vazio :focus-visible {
-  outline-color: var(--noite);
+
+@media (max-width: 1100px) {
+  .etapas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .etapas button {
+    padding: 0.625rem 0.5rem 0.625rem var(--margem);
+    font-size: 1rem;
+  }
+  .etapas b {
+    font-size: 2.25rem;
+  }
+  .capa input {
+    flex: 0 1 18.75rem;
+    width: auto;
+  }
+  td {
+    padding-inline: 0.75rem;
+    font-size: 1.5rem;
+  }
+  .empresa {
+    padding-left: var(--margem);
+    font-size: 1.75rem;
+  }
+  .acao {
+    width: 11.5rem;
+    padding-right: var(--margem);
+  }
 }
 
-/* Com muitas vagas, a figurinha deita e ocupa um terço da altura. */
-.densa {
-  --figurinha: 16rem;
-}
-.densa ul {
-  gap: 0.625rem;
-}
-.densa .figurinha {
-  grid-template: auto 1fr / 4rem minmax(0, 1fr);
-  gap: 0 0.625rem;
-  max-width: 24rem;
-  min-height: 0;
-}
-.densa .foto {
-  grid-row: 1 / span 2;
-  height: auto;
-  min-height: 4rem;
-  font-size: 1.75rem;
-}
-.densa .legenda {
-  padding: 0 0 0.375rem;
-}
-.densa .tarja {
-  align-self: end;
-  justify-self: start;
-}
-
-@media (max-width: 720px) {
-  .barra {
-    padding-bottom: 1rem;
+@media (max-width: 860px) {
+  .capa {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block: calc(0.625rem + env(safe-area-inset-top)) 0.75rem;
   }
   h1 {
-    font-size: 1.375rem;
+    font-size: 1.625rem;
   }
-  .filtros {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0.5rem;
-    width: 100%;
+  .capa input {
+    flex: 1 0 100%;
+    order: 1;
   }
-  .filtros > input,
+  .capa .botao {
+    padding-inline: 0.75rem;
+  }
+  .capa .ajustes {
+    padding-inline: 0.25rem;
+    border-color: transparent;
+    text-decoration: underline;
+  }
+  .so-largo {
+    display: none;
+  }
+  .so-estreito {
+    display: inline;
+  }
+  .etapas button {
+    padding-block: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .etapas b {
+    font-size: 2rem;
+  }
+  .resumo h2 {
+    flex: 1 0 100%;
+  }
+  .resumo {
+    column-gap: 0.75rem;
+  }
   .so-cobrar {
-    grid-column: 1 / -1;
+    margin-right: auto;
   }
-  .filtros > select {
-    padding-inline: 0.5rem;
+  .resumo select {
+    flex: 0 1 12.5rem;
     text-overflow: ellipsis;
   }
-  .so-cobrar {
-    justify-content: center;
+
+  .painel-vagas,
+  tbody {
+    display: block;
   }
-  .album {
-    flex-direction: column;
-    flex-wrap: nowrap;
+  tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.5rem 1rem;
+    padding: 0.875rem var(--margem);
+    border-top: 1px solid var(--painel-linha);
   }
-  .pagina {
-    flex: 0 0 auto;
-    padding-bottom: 1.5rem;
-  }
-  .pagina:last-child {
-    flex-grow: 1;
-  }
-  .pagina h2 {
-    margin-bottom: 0.75rem;
-  }
-  ul {
-    gap: 0.625rem;
-  }
-  .figurinha {
-    grid-template: auto 1fr / 5.5rem minmax(0, 1fr);
-    gap: 0 0.75rem;
-    max-width: none;
-    min-height: 0;
-  }
-  .foto {
-    grid-row: 1 / span 2;
+  td,
+  .densa td,
+  .empresa,
+  .etapa,
+  .acao {
+    width: auto;
     height: auto;
-    min-height: 5.5rem;
-    font-size: 2.5rem;
+    padding: 0;
+    border: 0;
+    font-size: 1.25rem;
   }
-  .legenda {
-    padding: 0 0 0.375rem;
+  .empresa,
+  .densa .empresa {
+    font-size: 1.625rem;
   }
-  .tarja {
-    align-self: end;
-    justify-self: start;
+  .quando {
+    grid-area: 1 / 2;
+    justify-self: end;
+    max-width: 8.5rem;
+    padding-top: 0.25rem;
+    text-align: right;
   }
-  .espaco {
-    max-width: none;
-    min-height: 4rem;
+  .etapa {
+    align-self: center;
+  }
+  .acao:empty {
+    display: none;
   }
   .vazio h2 {
-    font-size: 2rem;
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 360px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  .capa {
+    column-gap: 0.25rem;
+  }
+  .so-cobrar {
+    margin-right: 0;
+  }
+  .resumo select {
+    flex: 1 1 7rem;
   }
 }

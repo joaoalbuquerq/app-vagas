@@ -31,7 +31,7 @@ describe('App', () => {
     await f.whenStable();
     f.nativeElement.querySelector('#so-cobrar').click();
     await f.whenStable();
-    expect(f.nativeElement.querySelectorAll('.figurinha').length).toBe(3);
+    expect(f.nativeElement.querySelectorAll('tbody tr').length).toBe(3);
   });
 
   it('mostra na lista quando é a próxima entrevista', async () => {
@@ -39,24 +39,45 @@ describe('App', () => {
     dados.usarExemplos(vagasDeExemplo(dados.hoje()));
     const f = TestBed.createComponent(App);
     await f.whenStable();
-    const quando = [...f.nativeElement.querySelectorAll('[data-situacao=entrevista] .tarja')].map(
+    const quando = [...f.nativeElement.querySelectorAll('[data-situacao=entrevista] .quando')].map(
       (e) => e.textContent,
     );
     expect(quando.length).toBe(2);
     expect(quando[0]).toContain('às 15:00');
   });
 
-  it('cola a figurinha na página nova quando a etapa muda', async () => {
+  it('conta as vagas por etapa e filtra ao tocar na contagem', async () => {
     const dados = TestBed.inject(Armazenamento);
     dados.usarExemplos(vagasDeExemplo(dados.hoje()));
     const f = TestBed.createComponent(App);
     await f.whenStable();
-    expect(f.nativeElement.querySelector('.colada')).toBeNull();
+    const etapas = [...f.nativeElement.querySelectorAll('.etapas button')] as HTMLButtonElement[];
+    expect(etapas.map((e) => e.querySelector('b')!.textContent)).toEqual([
+      '8',
+      '2',
+      '2',
+      '2',
+      '1',
+      '1',
+    ]);
+    etapas[5].click();
+    await f.whenStable();
+    expect(etapas[5].getAttribute('aria-pressed')).toBe('true');
+    expect(f.nativeElement.querySelector('tbody').textContent).toContain('Banco Mirante');
+    expect(f.nativeElement.querySelectorAll('tbody tr').length).toBe(1);
+  });
+
+  it('vira a linha quando a etapa muda', async () => {
+    const dados = TestBed.inject(Armazenamento);
+    dados.usarExemplos(vagasDeExemplo(dados.hoje()));
+    const f = TestBed.createComponent(App);
+    await f.whenStable();
+    expect(f.nativeElement.querySelector('.virada')).toBeNull();
     dados.salvar({ ...dados.buscar('ex-1')!.vaga, situacao: 'proposta' }, 'Vaga salva');
     await f.whenStable();
-    expect(f.nativeElement.querySelector('[data-situacao=proposta] .colada a').textContent).toBe(
-      'Lumina Pagamentos',
-    );
+    const virada = f.nativeElement.querySelector('.virada');
+    expect(virada.querySelector('.empresa a').textContent).toBe('Lumina Pagamentos');
+    expect(virada.querySelector('.etapa').textContent).toContain('Proposta recebida');
   });
 
   it('leva o foco ao título ao abrir uma vaga', async () => {

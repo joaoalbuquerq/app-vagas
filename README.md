@@ -39,8 +39,8 @@ preciso configurar redirecionamento. Se o app ficar em uma subpasta, compile com
 
 ## Onde mexer
 
-- `src/app/dados/vaga.ts`: situações, regras de cobrança, filtros, iniciais e mensagem sugerida
+- `src/app/dados/vaga.ts`: situações, regras de cobrança, filtros e mensagem sugerida
 - `src/app/dados/armazenamento.ts`: gravação, backup e desfazer
 - `src/app/telas/`: lista, detalhe, formulário e ajustes
-- `src/app/app.ts`: cabeçalho, popup e avisos
-- `src/styles.css`: tipografia e a cor de cada etapa. As decisões visuais estão em `DESIGN.md`
+- `src/app/app.ts`: popup e avisos
+- `src/styles.css`: cores e tipografia. As decisões visuais estão em `DESIGN.md`

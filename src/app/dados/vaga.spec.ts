@@ -4,7 +4,6 @@ import {
   Vaga,
   acompanhar,
   filtrar,
-  iniciais,
   mensagemDeCobranca,
   numeroWhatsApp,
   ordenar,
@@ -89,6 +88,13 @@ describe('lista', () => {
     expect(filtrar(todas, f).map((a) => a.vaga.empresa)).toEqual(['Ateliê Digital']);
   });
 
+  it('junta não aprovado e desisti em encerradas', () => {
+    const lista = [...todas, ver({ empresa: 'Outra', situacao: 'desisti' })];
+    expect(
+      filtrar(lista, { ...SEM_FILTRO, situacao: 'encerradas' }).map((a) => a.vaga.empresa),
+    ).toEqual(['Banco Mirante', 'Outra']);
+  });
+
   it('ordena por dias sem retorno e deixa no fim quem não espera resposta', () => {
     for (const desc of [true, false]) {
       const o = ordenar(todas, { coluna: 'silencio', desc });
@@ -96,14 +102,6 @@ describe('lista', () => {
       expect(o.slice(0, espera.length).every((a) => a.esperando)).toBe(true);
       expect(espera).toEqual([...espera].sort((x, y) => (desc ? y - x : x - y)));
     }
-  });
-});
-
-describe('iniciais', () => {
-  it('usa duas palavras fortes ou as duas primeiras letras', () => {
-    expect(
-      ['Rota Norte Logística', 'Banco do Nordeste', 'Nubank', 'É', '99'].map(iniciais),
-    ).toEqual(['RN', 'BN', 'NU', 'É', '99']);
   });
 });
 

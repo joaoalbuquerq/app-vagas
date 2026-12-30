@@ -1,45 +1,27 @@
-/* Topo na cor da etapa, com a figurinha da vaga. */
+/* O topo repete a linha do painel, em tamanho maior. */
 .faixa {
   margin: calc(var(--margem-painel) * -1) calc(var(--margem-painel) * -1) 0;
   padding: var(--margem-painel);
-  background: var(--campo);
-  color: var(--sobre-campo);
+  background: var(--painel);
+  color: #fff;
 }
 .faixa :focus-visible {
-  outline-color: currentColor;
+  outline-color: var(--amarelo);
 }
-.nome {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-.nome > div {
-  min-width: 0;
-}
-.foto {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 7rem;
-  height: 7rem;
-  border: 0.5rem solid var(--papel);
-  border-radius: 10px;
-  background: var(--foto);
-  color: var(--letra);
-  font-size: 3rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.03em;
+.faixa h2 {
+  font-size: 2.75rem;
+  line-height: 1.05;
 }
 .cargo {
-  margin: 0.25rem 0 0.625rem;
+  margin: 0.25rem 0 1rem;
+  color: var(--painel-suave);
+}
+.estado strong {
+  display: block;
+  font: 600 1.625rem/1.2 var(--letra-painel);
 }
 .estado.cobrar {
-  width: fit-content;
-  padding: 0.375rem 0.625rem;
-  border-radius: 5px;
-  background: var(--alerta);
-  color: #fff;
+  color: var(--amarelo);
 }
 .colunas {
   display: grid;
@@ -160,14 +142,7 @@ dd {
     margin-top: calc((var(--margem-painel) + env(safe-area-inset-top)) * -1);
     padding-top: calc(var(--margem-painel) + env(safe-area-inset-top));
   }
-  .nome {
-    align-items: start;
-    gap: 0.875rem;
-  }
-  .foto {
-    width: 4.5rem;
-    height: 4.5rem;
-    border-width: 0.3125rem;
-    font-size: 1.75rem;
+  .faixa h2 {
+    font-size: 2.125rem;
   }
 }

@@ -14,14 +14,6 @@ export const SITUACOES: { id: Situacao; nome: string }[] = [
 
 export const nomeSituacao = (s: Situacao) => SITUACOES.find((x) => x.id === s)!.nome;
 
-/** "Rota Norte Logística" vira "RN"; "Banco do Nordeste", "BN"; "Nubank", "NU". */
-export function iniciais(empresa: string) {
-  const palavras = empresa.match(/[\p{L}\p{N}]+/gu) ?? [];
-  const fortes = palavras.filter((p) => !/^(d[aeo]s?|e)$/i.test(p));
-  const [a = '', b] = fortes.length ? fortes : palavras;
-  return (b ? [...a][0] + [...b][0] : [...a].slice(0, 2).join('')).toUpperCase();
-}
-
 export type Modelo = '' | 'Remoto' | 'Híbrido' | 'Presencial';
 
 export interface Entrevista {
@@ -130,9 +122,12 @@ export function acompanhar(vaga: Vaga, hoje: string, hora: string, prazo: number
   };
 }
 
+/** Uma situação, `encerradas` (não aprovado e desisti) ou vazio para todas. */
+export type Etapa = Situacao | 'encerradas' | '';
+
 export interface Filtro {
   busca: string;
-  situacao: Situacao | '';
+  situacao: Etapa;
   soCobrar: boolean;
 }
 
@@ -148,12 +143,15 @@ const normalizar = (s: string) =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();
 
+export const naEtapa = (a: VagaAcompanhada, etapa: Etapa) =>
+  !etapa || (etapa === 'encerradas' ? a.encerrada : a.situacao === etapa);
+
 export function filtrar(lista: VagaAcompanhada[], { busca, situacao, soCobrar }: Filtro) {
   const termo = normalizar(busca.trim());
   return lista.filter(
     (a) =>
       (!soCobrar || a.cobrar) &&
-      (!situacao || a.situacao === situacao) &&
+      naEtapa(a, situacao) &&
       (!termo ||
         normalizar(
           [a.vaga.empresa, a.vaga.cargo, a.vaga.contatoNome, a.vaga.local].join(' '),
